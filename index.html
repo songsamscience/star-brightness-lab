@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.0">
+<meta name="version" content="2.0.1">
 <meta name="description" content="조도 센서를 끌어 광원과의 거리에 따른 빛의 세기를 재고, 카메라로 실제 밝기를 측정하며, 겉보기 등급과 절대 등급으로 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 별의 밝기">
 <meta property="og:description" content="거리가 2배면 빛의 세기는 1/4 — 빛 다발 실험에서 10 pc 고리 위의 별까지, 겉보기 등급과 절대 등급을 직접 비교해요">
@@ -6118,8 +6118,8 @@ void main() {
 <script>
 /* ───────────────────────── 과학 값 한 곳: 광원·조도 모형 · 별 목록 · 등급 계산 · 아이콘 ─────────────────────────
    과학 진실층(§5.5.5): 이 파일의 값과 함수만 수치를 만든다. 장면·표·그래프·저장 이미지·간이 실험이 모두 여기서 값을 읽는다. */
-const APP_VERSION = '2.0';
-const APP_DATE = '2026-12-08';
+const APP_VERSION = '2.0.1';
+const APP_DATE = '2026-12-09';
 const LAB_ID = 'starbright';
 const LAB_TITLE = '별의 밝기';
 const LAB_FILE = '별의밝기';
@@ -9279,7 +9279,8 @@ function bind() {
     else if (k === 'h') { e.preventDefault(); openHelp(); }
     else if (k === 'r') { e.preventDefault(); openReport(); }
     else if (k === 'c' && isLab()) { e.preventDefault(); capture(); }
-    else if (S.screen === 'quiz' && /^[1-5]$/.test(e.key) && !mcq.done) {
+    // v2.0.1: 단원 이동 메뉴가 펼쳐져 있으면 숫자 키로 그 뒤에 가려진 보기를 고르지 않음
+    else if (S.screen === 'quiz' && /^[1-5]$/.test(e.key) && !mcq.done && !document.querySelector('.unav-btn[aria-expanded="true"]')) {
       const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); }
     }
   });
