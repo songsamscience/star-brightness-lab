@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.0.1">
+<meta name="version" content="2.1.0">
 <meta name="description" content="조도 센서를 끌어 광원과의 거리에 따른 빛의 세기를 재고, 카메라로 실제 밝기를 측정하며, 겉보기 등급과 절대 등급으로 별까지의 거리를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 별의 밝기">
 <meta property="og:description" content="거리가 2배면 빛의 세기는 1/4 — 빛 다발 실험에서 10 pc 고리 위의 별까지, 겉보기 등급과 절대 등급을 직접 비교해요">
 <meta name="theme-color" id="metaTheme" content="#101b28">
 <title>송쌤과학 가상실험실 | 별의 밝기</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1421'/%3E%3Cpath d='M8 50a28 28 0 0 1 48 0' fill='none' stroke='%237fe0cf' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M32 12l4.2 8.6 9.5 1.4-6.9 6.7 1.6 9.4L32 33.7l-8.5 4.4 1.6-9.4-6.9-6.7 9.5-1.4Z' fill='%23ffd98a'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <script>(function(){try{var t=localStorage.getItem('ssv-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})();</script>
 <style id="vendor-css">
 /* stage3d.css — 8단원 공용 3D 무대. 색은 무대 위 전용(--s3d-*)이라 실험실 테마 토큰과 겹치지 않는다. 밝은 무대는 .s3d[data-tone="light"] */
@@ -63,7 +61,7 @@
 <style>
 /* ① 테마와 무관한 토큰 */
 :root{
-  --font-ui:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  --font-ui:'Pretendard Variable',Pretendard,"Noto Sans CJK KR",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
   --font-title:var(--font-ui);
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;--sp-8:32px;
   --r-1:6px;--r-2:10px;--r-3:16px;--r-full:999px;       /* 작은 컨트롤 6 · 버튼·입력 10 · 패널·장면 16 · 상태 알약 full */
@@ -970,6 +968,194 @@ html.demo-clean #viewMode,html.demo-clean .vm-sep{display:none}   /* 녹화 정�
 @media (prefers-contrast:more){:root[data-theme]{--line-1:var(--line-2);--text-3:var(--text-2)}}
 @media (prefers-reduced-transparency:reduce){.toast{box-shadow:none}}
 </style>
+<style media="screen">
+:root{--rail-w:88px;--panel-w:clamp(338px,26.7vw,432px);--top-h:56px;--control-h:40px;--r-3:15px;--r-2:10px;--r-1:8px}
+:root[data-theme="dark"]{--surface-0:#090f1b;--surface-1:#121d2d;--surface-2:#203048;--line-1:#283851;--line-2:#42546b;--text-1:#f4f7ff;--text-2:#beccdf;--text-3:#a4b7cf;--accent:#61e1cd;--accent-strong:#91f4e1;--accent-soft:#163b40;--focus:#9ef8ec;--on-accent:#062524;--warn:#ffda88;--data-1:#ffcc69;--data-now:#7ff9e7;--gridline:#3a4a61;--gridbase:#1e2c40;--measure:#142b39}
+:root[data-theme="light"]{--surface-0:#eaf0f7;--surface-1:#fff;--surface-2:#edf3f9;--text-1:#122945;--text-2:#405573;--line-1:#cedbe8;--line-2:#adc1d3;--accent:#006c62;--accent-soft:#d7f5ee;--gridbase:#27364a;--gridline:#455b74;--measure:#e4f7f5;--data-1:#965800}
+body{letter-spacing:-.018em;font-synthesis:weight}
+.topbar{gap:15px;padding:0 16px}.brand{gap:4px}.brandmark{background:none;color:var(--accent);width:35px;height:35px}.word{font-size:17px;font-weight:800;letter-spacing:-.04em}
+.brand .vdiv{margin:0 6px}.top-title{font-size:20px;font-weight:800;gap:12px}.top-title .std{font-size:13px;font-weight:500}
+.utilities{gap:3px}.icon-btn,.social{width:44px;height:44px}.social::before,.icon-btn::before,.tool::before,.chip::before,.btn::before,.xbtn::before{inset:0}
+#bookBtn,#reportBtn{width:auto;padding:0 12px;display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600}
+.utilities .ic{width:20px;height:20px}.social svg{width:22px;height:22px}
+#unitNav .unav-btn{font-size:13px;height:34px}
+.rail{padding:14px 6px;gap:7px}.rail button{font-size:13px;gap:8px;min-height:74px;font-weight:500;letter-spacing:-.04em}
+.rail button svg.ic{width:25px;height:25px}.rail button[aria-current=page]{background:var(--accent-soft);color:var(--accent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent),transparent 75%)}
+.rail button[aria-current=page]::after{left:-6px}
+main{padding:12px}.lab-grid{gap:12px}.lab-bench{display:block}.lab-bench .lab-grid{height:100%}
+.lab-head h1,.bench-head h1{font:800 21px/1.28 var(--font-title);letter-spacing:-.045em}
+.lab-head .goal{font-size:14px}.lab-head{padding:0 4px}.lab:not(.lab-bench){gap:7px}
+.bench-head{padding:6px 12px;gap:12px;align-items:center;min-height:56px}
+.lab-bench .bench-head h1{margin-right:auto;white-space:nowrap;padding-left:5px}
+.lab-bench .bh-tools{flex:none;gap:10px}.lab-bench #saveBtn{margin:0}
+.bh-sep{display:none}.tool,.seg button,.btn,.chip{font-size:14px}
+.seg button{min-width:44px;min-height:36px}.seg button::before{inset:-4px 0}
+.seg button[aria-pressed=true]{color:var(--accent-strong);background:var(--accent-soft);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent),transparent 50%)}
+.tool[aria-pressed=true],.mini-tog[aria-pressed=true]{background:var(--accent-soft);color:var(--accent-strong);border-color:color-mix(in srgb,var(--accent),transparent 45%)}
+.tool{min-width:44px;justify-content:center;height:44px}.tool.save{border-color:var(--line-1);color:var(--text-1)}
+.btn{min-height:44px}.tool .ic{width:18px;height:18px}
+.lab-bench .stage{display:flex;flex-direction:column;background:var(--surface-1);overflow:hidden;container-type:inline-size}
+.plane{position:relative;min-height:0;flex:1 1 auto;background:#090f19;overflow:hidden}
+.plane>.bench-svg,.plane.v3d>.stage3d{display:block;position:absolute;inset:0;width:100%;height:100%}
+.plane.v3d>.bench-svg{display:none}.plane .l-strip{display:none}
+.plane .b-leg{stroke:#788697;stroke-width:6.5}.plane .s-front{fill:#39485c}
+.plane .beam-edge{stroke-width:2.1;stroke-opacity:.94}
+.plane .b-tag-bg{stroke-width:2;fill:#0c1a27}.plane .b-tag-v{fill:var(--st-accent)}
+.plane .lbl,.plane .beam-t{font-size:clamp(19px,calc(13px * var(--px,1)),25px)}
+.plane .b-tick-t{font-size:clamp(16px,calc(12px * var(--px,1)),23px)}
+.plane .port .beam-t{font-size:calc(11px * var(--px,1))}
+.plane .port .b-tick-t{font-size:calc(10px * var(--px,1))}
+.bench-svg:not(.port) .b-tape-unit{font-size:18px}
+.distance{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 18px;background:var(--surface-1);border-block:1px solid var(--line-1)}
+.step-distance{flex:1;display:flex;align-items:center;min-width:0;gap:6px}.step-distance label{font-size:14px;font-weight:600;display:flex;align-items:baseline;gap:9px;color:var(--text-2);white-space:nowrap}
+#distVal{color:var(--accent);font-size:19px;min-width:72px;font-weight:800}
+.nudge{background:var(--surface-2);border:1px solid var(--line-1);border-radius:50%;width:36px;height:36px;display:grid;place-items:center;cursor:pointer;flex:none;position:relative}
+.nudge:before{content:'';position:absolute;inset:-4px}
+#benchRange{appearance:none;min-width:44px;flex:1;width:0;margin:0 5px;height:44px;cursor:pointer;background:linear-gradient(to right,var(--accent) var(--pct),var(--line-2) var(--pct)) center/100% 5px no-repeat;touch-action:pan-y}
+#benchRange::-webkit-slider-thumb{appearance:none;width:19px;height:19px;background:var(--accent);border:3px solid var(--surface-1);box-shadow:0 0 0 1px var(--accent);border-radius:50%}
+#benchRange::-moz-range-thumb{background:var(--accent);border:3px solid var(--surface-1);height:16px;width:16px;border-radius:50%}
+.chips{gap:6px}.chip{border-radius:9px;height:44px;background:var(--surface-2);border-color:transparent;padding:0 11px}.chip[aria-pressed=true]{color:var(--accent-strong);border-color:var(--accent)}
+.chip[aria-pressed=true] .u{color:inherit}
+.compare{flex:none;display:flex;align-items:center;gap:clamp(20px,4cqw,50px);padding:clamp(12px,2.1vh,24px) clamp(14px,3.5cqw,44px)}
+.boards{display:flex;gap:clamp(8px,1.7cqw,24px);align-items:center;justify-content:center;flex:none}
+.sample{display:grid;text-align:center;gap:5px;font-size:14px;color:var(--text-2);white-space:nowrap}
+.sample b{color:var(--text-1);margin-left:3px}.sample:last-child b{color:var(--accent)}
+.sample svg{width:clamp(95px,min(16cqw,17vh),160px);display:block;margin:auto}.go-arrow{font-size:25px;color:var(--text-3);margin-bottom:24px}
+.reason{flex:1;border-left:1px solid var(--line-1);padding-left:clamp(16px,4cqw,46px)}
+.reason h2{font-size:17px;line-height:1.4}.reason h2 small{color:var(--text-2);font-size:13px;font-weight:500;margin-left:8px}
+.comp-data{display:grid;grid-template-columns:1fr 1fr;margin:12px 0 8px;font-size:14px;color:var(--text-2)}
+.comp-data b{display:block;font-size:25px;line-height:1.36;color:var(--warn)}#ratioValue{color:var(--accent)}
+.reason .status{border:none;min-height:0;padding:0;font-size:14px;color:var(--text-2);line-height:1.5;text-wrap:pretty}
+.status b{color:var(--text-1)}
+.pg-title{font-size:16px;color:var(--text-1);font-weight:750}.pg-k{font-size:14px}.pg-row{margin-bottom:9px}
+.pinned{flex:none}.pinned .meas,.read-slot .meas{padding:16px;align-items:center;background:var(--measure);border-bottom:1px solid var(--line-1)}
+.read-k{font-size:14px}.read-big b{font-size:30px;color:var(--accent);min-width:0}.read-big{margin-top:3px}.read-u{font-size:17px}.meas .primary{min-height:48px;padding:0 17px;font-size:15px;font-weight:800}
+.pinned .cond{margin:0;padding:12px 14px 14px;flex-wrap:nowrap;justify-content:space-between;border-top:none;border-bottom:1px solid var(--line-1);gap:8px}
+.cond .seg button{padding:0 8px;flex:1;min-height:38px}.cond-cell:first-child{flex:1}.cond .seg small{font-size:13px;opacity:1}
+.panel-scroll{padding:14px;scrollbar-gutter:auto}.lab-bench .panel-scroll{padding:0 14px 8px}
+.lab-bench .graph-pg{border:none;padding-top:14px;margin:0 0 12px}.graph-pg .pg-row{min-height:36px}
+.g-lab,.g-xt,.g-yt{font-size:14px}.g-now-pt{stroke-width:3.2}.g-curve{stroke-width:2.6;stroke-dasharray:6 4}.g-now{stroke:var(--accent);stroke-width:1.6}
+.legend{gap:5px 12px;margin-top:8px}.mini-tog{font-size:13px;height:32px;border-radius:8px}.mini-tog:before{inset:-6px 0}
+.lab-bench .recs{border-top:1px solid var(--line-1);padding-top:12px;min-height:140px}.rec-note{font-size:12px;color:var(--text-2)}
+.empty{margin:2px 0;font-size:14px;line-height:1.7;color:var(--text-2)}.empty b{color:var(--accent)}
+.rec-wrap{scrollbar-gutter:auto;overscroll-behavior:auto}.rec td,.rec th{padding:3px 2px}.rec th:first-child{text-align:center}.rec td:first-child{text-align:center}
+.recall{display:inline-flex;align-items:center;min-height:44px;min-width:44px;justify-content:center;background:none;color:var(--accent);border:0;padding:0;cursor:pointer;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.rec .x,.xbtn,.xbtn.big{width:44px;height:44px}.panel-foot{gap:4px;flex-wrap:nowrap;justify-content:space-between;padding:6px 10px}.panel-foot button{padding:0 10px;font-size:14px}
+.lab-bench .panel-foot{position:static;box-shadow:none}
+.sel-name{font-size:21px}.sel-dl dd{color:var(--accent)}.rank button{min-height:44px}.zone,.help,.cmp-out{font-size:14px}.cmp-row select{min-height:44px}
+.lab-stars .status{padding:10px 14px;min-height:48px}.lab-stars #viewSeg button{min-height:38px}
+.lab-camera .cam-off{height:auto;min-height:100%}
+.qz-card,.qcard{border-color:var(--line-1)}.quiz{margin:0}.quiz-in{padding-top:14px}.qz-head h1{color:var(--text-1)}
+.previewDoc{font-size:14px;overflow:auto;padding:14px;background:white;color:#132a3b;border-radius:10px;--text-1:#132a3b;--text-2:#41536c;--line-1:#d3dde5;--surface-1:#fff;--data-1:#975f00;--data-3:#067655}.previewDoc table{width:100%;border-collapse:collapse}.previewDoc td,.previewDoc th{text-align:left;border-bottom:1px solid #cedbe8;padding:5px}.previewDoc svg{max-width:100%}.previewDoc h1{font-size:21px}.previewDoc h2{font-size:17px}.previewDoc .pv-ans p{white-space:pre-wrap;overflow-wrap:anywhere}
+.fallback{margin:20px}.fallback a,.dialog-body a{color:var(--accent)}
+body.focusLab .rail{display:none}body.focusLab .appbody{display:block;height:calc(100dvh - var(--top-h))}body.focusLab main{height:100%;padding:4px}
+@media(hover:hover){.nudge:hover,.rail button:hover,.chip:hover,.btn.ghost:hover,.recall:hover{color:var(--accent);background:var(--accent-soft)}}
+@container (max-width:760px){
+.distance .chip .u{display:none}.distance{gap:10px;padding:8px 12px}.compare{padding:14px;gap:18px}.sample svg{width:110px}
+.reason{padding-left:15px}.sample{font-size:13px}.comp-data{margin:7px 0}.comp-data b{font-size:22px}
+}
+@container (max-width:620px){
+.distance{display:grid;grid-template-columns:1fr;gap:6px;padding:8px 12px 12px}.distance .chips{display:grid;grid-template-columns:repeat(5,1fr)}
+.distance .chip .u{display:inline}.compare{gap:12px}.sample svg{width:86px}.go-arrow{display:none}
+.reason h2 small{display:none}.reason h2{font-size:15px}.comp-data{font-size:13px}
+}
+@container (max-width:495px){
+.compare{position:relative;display:grid;grid-template-columns:1fr auto;padding:10px 12px 48px;gap:8px}.boards{gap:6px}.sample{font-size:12px;gap:4px}.sample svg{width:24cqw}
+.reason{padding-left:10px}.comp-data{grid-template-columns:1fr;margin-bottom:0;gap:3px}.comp-data div{display:flex;flex-wrap:wrap;column-gap:5px;align-items:baseline;justify-content:space-between}
+.reason .status{position:absolute;left:12px;bottom:10px;right:12px;font-size:13px}.comp-data b{font-size:17px}.reason h2{font-size:14px}
+.distance .chip{padding:0 3px;font-size:14px}.distance .chip .u{font-size:11px}
+}
+@media(max-width:1180px){
+.lab-head .goal{display:none}.lab-head{min-height:30px}.topbar{gap:9px}.lab-bench .bench-head h1{font-size:18px}
+.lab-bench .vm-x,.lab-bench .tool.save span{display:none}.lab-bench .tool.save{padding:0}.lab-bench .bench-head{gap:7px}
+}
+@media(max-width:1030px){#bookBtn span,#reportBtn span,.vm-x{display:none}#bookBtn,#reportBtn{width:44px;padding:0;justify-content:center}.lab-bench #beamTog span,.lab-stars .tool span{display:none}
+.lab-bench #beamTog,.lab-stars .tool{padding:0}.lab-bench .bench-head{gap:5px}.lab-bench .bh-tools{gap:5px}.lab-bench #viewMode button,.lab-stars .seg button{padding:0 7px}
+.lab-stars .bh-tools{gap:4px}.lab-bench .bench-head h1{padding-left:0;font-size:17px}
+}
+@media(min-width:861px) and (max-height:680px){
+.lab-grid{min-height:589px}.sample svg{width:100px}.compare{padding-block:10px}.lab-bench .panel-scroll{overflow:auto}
+}
+@media(max-width:860px){
+.topbar{padding:0 8px;gap:5px}.brand{gap:0}.word{font-size:15px}.brand .vdiv{display:none}.utilities{gap:0}.top-title{font-size:17px}.topbar>.vdiv{display:none}
+.lab-grid{height:auto!important}.lab-bench .stage{aspect-ratio:auto;flex:none}.plane{flex:none;aspect-ratio:2.55}.plane.v3d{aspect-ratio:1.8;min-height:240px;max-height:58dvh}
+.read-slot .meas{padding:9px 14px}.read-slot .read{flex-direction:row;align-items:baseline;gap:12px;flex-wrap:wrap}.read-slot .read-big b{font-size:24px}
+.lab-bench .panel-scroll{display:grid;grid-template-columns:1fr 1fr;gap:16px}.lab-bench .recs{border-top:none}.rec-wrap{max-height:240px}.pinned .cond{justify-content:flex-start;gap:18px}.cond-cell:first-child{flex:none}
+.panel-foot{position:static;box-shadow:none}.rail{height:100dvh}.lab-stars .head-seg{margin-left:auto}
+}
+@media(max-width:730px){.top-title{display:none}.lab-bench .panel-scroll{display:block}.lab-bench .recs{border-top:1px solid var(--line-1)}.lab-bench .bench-head{padding-inline:9px}.tool.save span{display:none}.lab-camera .tool:not(.primary) span{display:none}}
+@media(max-width:600px){
+:root{--top-h:52px}.rail{height:auto;padding:3px 4px calc(3px + env(safe-area-inset-bottom));gap:2px}.rail button{min-height:54px;font-size:12px;gap:3px;padding:4px 0}.rail button[aria-current=page]::after{left:25%}
+.topbar{padding:0 6px;gap:0}.brandmark{width:28px}.brandmark svg{width:27px}.word{font-size:14px}.brand{gap:1px}.brand .social{width:44px}
+.utilities .hsep,#reportBtn,#helpBtn{display:none}.topbar .utilities #bookBtn{display:flex}
+main{padding:6px 0 12px}.lab-bench .bench-head{padding:4px 9px;min-height:52px;border:none}.lab-bench .bench-head h1{font-size:16px}
+#viewMode button{font-size:13px;padding:0 6px;gap:2px}
+.plane{aspect-ratio:2.16}.lab-bench .bench-head .bh-tools{gap:3px}.lab-bench .tool,.lab-stars .tool{border-color:transparent}
+.read-slot .read{display:block}.read-slot .meas{padding:9px 12px}.read-k{font-size:13px}.read-slot .read-big b{font-size:23px}.read-big{margin:1px 0}.read-slot .meas .primary{min-height:46px}
+.pinned .cond{justify-content:space-between;gap:8px;padding:9px 12px}.cond-cell:first-child{flex:1}.cond .seg button{padding:0 5px}.cond .seg small{font-size:12px}
+.lab-stars .bench-head,.lab-camera .bench-head{padding:4px 8px;gap:4px}.lab-stars .bh-tools{gap:4px;flex:1}.lab-stars #viewSeg{order:3;flex-basis:100%}.lab-stars #viewSeg button{flex:1;justify-content:center;font-size:14px}
+.lab-stars .bh-tools:has(#viewSeg){display:grid;grid-template-columns:auto 1fr 44px}.lab-stars #viewSeg{grid-column:1/-1}.lab-stars #homeAll{grid-column:3}.lab-stars .bench-head{align-items:flex-start}.lab-stars .lab-head{padding:0 10px;justify-content:space-between}.lab-stars .lab-head h1{font-size:17px}
+.lab-camera .tool{padding:0 8px}.lab-camera .cam-off:not(.live){height:auto;aspect-ratio:auto;padding:14px}
+#unitNav .unav-btn{padding:0 6px;min-width:44px;justify-content:center}
+.lab-camera .chips{display:grid;grid-template-columns:repeat(5,1fr)}.lab-camera .chip .u{display:inline}
+}
+@media(max-width:378px){.brandmark{display:none}.word{font-size:13px}.lab-bench .bench-head{padding-inline:4px}.lab-bench .bench-head h1{font-size:15px}.lab-bench #viewMode svg{display:none}#distVal{font-size:17px;min-width:60px}.step-distance label{gap:6px}.lab-stars .lab-head h1{font-size:16px}.lab-stars .head-seg button{font-size:13px;padding:0 6px}
+.topbar{padding:0 3px}.topbar .brand{gap:0}.topbar .word{letter-spacing:-.07em}#unitNav .unav-btn{padding:0 2px;gap:2px}.topbar .brand .social{width:44px}
+}
+#resetBench,#clearRec{gap:5px;font-size:13px;padding:0 8px;min-width:44px}
+#clearRec{margin-left:auto;padding-right:2px}
+.lab-bench .recs{padding-top:3px;min-height:0}.lab-bench .recs .pg-row{margin-bottom:0;gap:6px}
+.lab-bench .graph-pg{margin-bottom:8px;padding-top:10px}.lab-bench .rec td{padding-block:0}.rec th.x{height:auto}
+.lab-bench .rec th{padding-block:5px}.lab-bench .rec :is(th,td):nth-child(4){padding-left:12px}
+.lab-bench .rec-wrap{min-height:100px}.rec-wrap{position:relative}
+.lab-bench .rec .recall{min-width:50px}
+.lab-camera .chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.lab-camera .chip{padding:0 3px}.lab-camera .dist-row{gap:4px}.lab-camera #camRec{padding:0 9px;font-size:14px}
+.lab-camera .read-big{flex-wrap:wrap}.lab-camera .read-u{font-size:14px}.lab-camera .meas{gap:6px}.lab-camera .seg button{padding:0 8px}
+.starPick{display:none}.qdot{width:44px;height:44px;font-size:14px}.qdot::before{inset:0}
+.lab-bench .b-tick-t,.lab-bench .l-tape{cursor:pointer}
+.l-beam-front,.l-label,.l-guide{pointer-events:none}
+@media(min-width:861px) and (max-height:760px){
+.pinned .meas{padding:10px 14px}.pinned .cond{padding-block:9px}
+.lab-bench .graph-pg{padding-top:6px;margin-bottom:6px}.lab-bench .graph-pg .pg-row{margin-bottom:4px}
+.lab-bench .g-svg{max-height:150px}
+}
+@media(max-width:1130px){.lab-bench #resetBench span{display:none}.lab-bench #resetBench{padding:0}}
+@media(min-width:861px) and (max-width:935px){.lab-bench .bench-head h1{font-size:16px}.lab-bench .bench-head{padding-inline:5px}}
+@media(max-width:860px){.lab-bench .recs{padding-top:8px}.rail{top:0}.lab-bench .rec-wrap{min-height:0}}
+@media(max-width:600px){
+.rail{top:auto}.lab-bench #resetBench{display:none}.lab-bench .recs .pg-row{gap:4px}.lab-bench .recs #resetBench{display:flex}
+.lab-bench .recs .rec-note{display:none}.starPick{display:flex;align-items:center;justify-content:space-between;font-size:14px;margin-top:10px;font-weight:600}.starPick select{height:44px;width:62%;padding:0 10px;background:var(--surface-2);border:1px solid var(--line-2);border-radius:8px}
+.lab-stars .stage.v3d>.stage3d{aspect-ratio:1.15;min-height:270px}
+.lab-stars .k3-host .s3d-hint,.k3-note span{display:none}
+.k3-note b{font-size:13px}.lab-stars .lab-head{gap:4px}
+.lab-stars .bench-head:has(#newSet) #newSet span{display:inline}.lab-stars #newSet{padding:0 12px}.lab-camera .lab-head{padding-left:12px}
+.lab-camera .dist-row .stepper{gap:3px}.lab-camera #dInput{width:58px}
+.rail button{min-width:0}.rail button .s{white-space:nowrap}.qdots{gap:5px;display:grid;grid-template-columns:repeat(6,minmax(44px,1fr))}.qdot{justify-self:center}
+.lab-bench .rec :is(th,td):nth-child(4){padding-left:6px}
+}
+@media(max-width:359px){.lab-bench .rec th,.lab-bench .rec td,.rec .ctag{font-size:12px}.lab-bench .rec :is(th,td):nth-child(4){padding-left:4px}.reason .status{line-height:1.3;font-size:13px}}
+@media(max-height:480px) and (min-width:601px) and (max-width:940px){
+:root{--top-h:48px}.rail{padding-block:2px;gap:2px}.rail button{min-height:54px;gap:2px}.rail button svg.ic{width:20px;height:20px}
+main{padding:4px 8px}.lab-bench .bench-head{padding-block:1px;min-height:46px}.plane:not(.v3d){aspect-ratio:auto;height:clamp(164px,54dvh,232px)}
+.lab-bench .distance{display:flex;padding:4px 10px;gap:8px}.distance .chip .u{display:none}.lab-bench .distance .chips{display:flex}.distance .chip{padding:0 4px}
+.lab-bench .read-slot .meas{padding-block:4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+@media (max-width:860px) and (min-width:601px) and (max-height:480px){
+.lab-bench .stage{display:grid;grid-template-columns:minmax(0,1fr) 188px;grid-template-rows:auto auto auto}
+.plane{grid-column:1/-1}.lab-bench .distance{gap:6px;padding:4px 6px}.read-slot .meas{align-items:center;gap:5px;padding:5px}
+.read-slot .meas .primary{font-size:13px;padding:0 9px;min-height:44px}.read-slot .meas .primary .ic,.read-slot .read-k,.distance label{display:none}
+.read-slot .read-big b{font-size:20px}.read-slot .read-big{margin:0}.compare{grid-column:1/-1}
+}
+@media(max-width:600px){.lab-bench .recs #resetBench span{display:block}.lab-bench .recs #resetBench{padding-inline:5px}.lab-bench .rec-wrap{max-height:290px}.rail button[aria-current=page]:after{left:25%}}
+@media(max-width:355px){.lab-bench .recs #resetBench span{display:none}.lab-bench .recs #resetBench{padding:0}}
+.mini-svg .b-tag{display:none}
+.mini-ctl .chip{min-width:44px}
+.lab-bench .rec :is(th,td):nth-child(3){padding-right:4px}
+@media (max-width:370px){.lab-bench .rec :is(th,td):nth-child(3){padding-right:1px}}
+
+</style>
 </head>
 <body>
 <a class="skip" href="#main">실험 내용으로 건너뛰기</a>
@@ -984,7 +1170,7 @@ html.demo-clean #viewMode,html.demo-clean .vm-sep{display:none}   /* 녹화 정�
     <a class="social" id="ig" href="https://www.instagram.com/songsamscience/" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)" title="Instagram @songsamscience (새 창)"></a>
   </div>
   <span class="vdiv" aria-hidden="true"></span>
-  <div class="top-title"><span class="t">별의 밝기</span><span class="std">중2 · 별과 우주</span></div>
+  <div class="top-title"><span class="t">별의 밝기</span><span class="std">별과 우주</span></div>
   <span class="unit-nav" id="unitNav"></span>
   <div class="utilities">
     <button class="icon-btn" id="bookBtn" aria-label="원리 카드 열기" title="원리 카드"></button>
@@ -997,7 +1183,7 @@ html.demo-clean #viewMode,html.demo-clean .vm-sep{display:none}   /* 녹화 정�
 </header>
 <div class="appbody">
   <nav class="rail" id="rail" aria-label="실험 화면"></nav>
-  <main id="main" tabindex="-1"></main>
+  <main id="main" tabindex="-1"><article class="fallback"><h1>별의 밝기</h1><p>조도 센서를 움직여 거리에 따라 조도가 어떻게 달라지는지 비교해 보세요.</p><p>실험대가 나타나지 않으면 내려받은 HTML 파일을 자바스크립트가 켜진 브라우저에서 열어 주세요.</p><a href="?no3d">평면 화면으로 다시 열기</a></article></main>
 </div>
 <dialog id="modal" class="modal sheet" aria-labelledby="modalTitle">
   <header class="dialog-head"><h2 id="modalTitle"></h2><button class="icon-btn" data-close aria-label="닫기 (Esc)" title="닫기 (Esc)"></button></header>
@@ -5624,8 +5810,7 @@ void main() {
 		}
 		`};var gi=class extends Ue{constructor(t){super({type:"LineMaterial",uniforms:xa.clone($e.line.uniforms),vertexShader:$e.line.vertexShader,fragmentShader:$e.line.fragmentShader,clipping:!0}),this.isLineMaterial=!0,this.setValues(t)}get color(){return this.uniforms.diffuse.value}set color(t){this.uniforms.diffuse.value=t}get worldUnits(){return"WORLD_UNITS"in this.defines}set worldUnits(t){t===!0!==this.worldUnits&&(this.needsUpdate=!0),t===!0?this.defines.WORLD_UNITS="":delete this.defines.WORLD_UNITS}get linewidth(){return this.uniforms.linewidth.value}set linewidth(t){this.uniforms.linewidth&&(this.uniforms.linewidth.value=t)}get dashed(){return"USE_DASH"in this.defines}set dashed(t){t===!0!==this.dashed&&(this.needsUpdate=!0),t===!0?this.defines.USE_DASH="":delete this.defines.USE_DASH}get dashScale(){return this.uniforms.dashScale.value}set dashScale(t){this.uniforms.dashScale.value=t}get dashSize(){return this.uniforms.dashSize.value}set dashSize(t){this.uniforms.dashSize.value=t}get dashOffset(){return this.uniforms.dashOffset.value}set dashOffset(t){this.uniforms.dashOffset.value=t}get gapSize(){return this.uniforms.gapSize.value}set gapSize(t){this.uniforms.gapSize.value=t}get opacity(){return this.uniforms.opacity.value}set opacity(t){this.uniforms&&(this.uniforms.opacity.value=t)}get resolution(){return this.uniforms.resolution.value}set resolution(t){this.uniforms.resolution.value.copy(t)}get alphaToCoverage(){return"USE_ALPHA_TO_COVERAGE"in this.defines}set alphaToCoverage(t){this.defines&&(t===!0!==this.alphaToCoverage&&(this.needsUpdate=!0),t===!0?this.defines.USE_ALPHA_TO_COVERAGE="":delete this.defines.USE_ALPHA_TO_COVERAGE)}};var bh=new ne,qd=new C,Yd=new C,Ne=new ne,Fe=new ne,Fn=new ne,Eh=new C,Th=new Qt,Oe=new ia,Zd=new C,Ol=new De,Bl=new He,On=new ne,Bn,Xi;function Jd(i,t,e){return On.set(0,0,-t,1).applyMatrix4(i.projectionMatrix),On.multiplyScalar(1/On.w),On.x=Xi/e.width,On.y=Xi/e.height,On.applyMatrix4(i.projectionMatrixInverse),On.multiplyScalar(1/On.w),Math.abs(Math.max(On.x,On.y))}function Lx(i,t){let e=i.matrixWorld,n=i.geometry,s=n.attributes.instanceStart,r=n.attributes.instanceEnd,a=Math.min(n.instanceCount,s.count);for(let o=0,l=a;o<l;o++){Oe.start.fromBufferAttribute(s,o),Oe.end.fromBufferAttribute(r,o),Oe.applyMatrix4(e);let c=new C,u=new C;Bn.distanceSqToSegment(Oe.start,Oe.end,u,c),u.distanceTo(c)<Xi*.5&&t.push({point:u,pointOnLine:c,distance:Bn.origin.distanceTo(u),object:i,face:null,faceIndex:o,uv:null,uv1:null})}}function Dx(i,t,e){let n=t.projectionMatrix,r=i.material.resolution,a=i.matrixWorld,o=i.geometry,l=o.attributes.instanceStart,c=o.attributes.instanceEnd,u=Math.min(o.instanceCount,l.count),d=-t.near;Bn.at(1,Fn),Fn.w=1,Fn.applyMatrix4(t.matrixWorldInverse),Fn.applyMatrix4(n),Fn.multiplyScalar(1/Fn.w),Fn.x*=r.x/2,Fn.y*=r.y/2,Fn.z=0,Eh.copy(Fn),Th.multiplyMatrices(t.matrixWorldInverse,a);for(let h=0,f=u;h<f;h++){if(Ne.fromBufferAttribute(l,h),Fe.fromBufferAttribute(c,h),Ne.w=1,Fe.w=1,Ne.applyMatrix4(Th),Fe.applyMatrix4(Th),Ne.z>d&&Fe.z>d)continue;if(Ne.z>d){let w=Ne.z-Fe.z,v=(Ne.z-d)/w;Ne.lerp(Fe,v)}else if(Fe.z>d){let w=Fe.z-Ne.z,v=(Fe.z-d)/w;Fe.lerp(Ne,v)}Ne.applyMatrix4(n),Fe.applyMatrix4(n),Ne.multiplyScalar(1/Ne.w),Fe.multiplyScalar(1/Fe.w),Ne.x*=r.x/2,Ne.y*=r.y/2,Fe.x*=r.x/2,Fe.y*=r.y/2,Oe.start.copy(Ne),Oe.start.z=0,Oe.end.copy(Fe),Oe.end.z=0;let S=Oe.closestPointToPointParameter(Eh,!0);Oe.at(S,Zd);let m=Gi.lerp(Ne.z,Fe.z,S),p=m>=-1&&m<=1,M=Eh.distanceTo(Zd)<Xi*.5;if(p&&M){Oe.start.fromBufferAttribute(l,h),Oe.end.fromBufferAttribute(c,h),Oe.start.applyMatrix4(a),Oe.end.applyMatrix4(a);let w=new C,v=new C;Bn.distanceSqToSegment(Oe.start,Oe.end,v,w),e.push({point:v,pointOnLine:w,distance:Bn.origin.distanceTo(v),object:i,face:null,faceIndex:h,uv:null,uv1:null})}}}var qs=class extends ge{constructor(t=new mi,e=new gi({color:Math.random()*16777215})){super(t,e),this.isLineSegments2=!0,this.type="LineSegments2"}computeLineDistances(){let t=this.geometry,e=t.attributes.instanceStart,n=t.attributes.instanceEnd,s=new Float32Array(2*e.count);for(let a=0,o=0,l=e.count;a<l;a++,o+=2)qd.fromBufferAttribute(e,a),Yd.fromBufferAttribute(n,a),s[o]=o===0?0:s[o-1],s[o+1]=s[o]+qd.distanceTo(Yd);let r=new ci(s,2,1);return t.setAttribute("instanceDistanceStart",new sn(r,1,0)),t.setAttribute("instanceDistanceEnd",new sn(r,1,1)),this}raycast(t,e){let n=this.material.worldUnits,s=t.camera;if(s===null&&!n&&console.error('LineSegments2: "Raycaster.camera" needs to be set in order to raycast against LineSegments2 while worldUnits is set to false.'),n===!1&&(this.material.resolution.x===0||this.material.resolution.y===0))return;let r=t.params.Line2!==void 0&&t.params.Line2.threshold||0;Bn=t.ray;let a=this.matrixWorld,o=this.geometry,l=this.material;Xi=l.linewidth+r,o.boundingSphere===null&&o.computeBoundingSphere(),Bl.copy(o.boundingSphere).applyMatrix4(a);let c;if(n)c=Xi*.5;else{let d=Math.max(s.near,Bl.distanceToPoint(Bn.origin));c=Jd(s,d,l.resolution)}if(Bl.radius+=c,Bn.intersectsSphere(Bl)===!1)return;o.boundingBox===null&&o.computeBoundingBox(),Ol.copy(o.boundingBox).applyMatrix4(a);let u;if(n)u=Xi*.5;else{let d=Math.max(s.near,Ol.distanceToPoint(Bn.origin));u=Jd(s,d,l.resolution)}Ol.expandByScalar(u),Bn.intersectsBox(Ol)!==!1&&(n?Lx(this,e):Dx(this,s,e))}onBeforeRender(t){let e=this.material.uniforms;e&&e.resolution&&(t.getViewport(bh),this.material.uniforms.resolution.value.set(bh.z,bh.w))}};var Ys=class extends mi{constructor(){super(),this.isLineGeometry=!0,this.type="LineGeometry"}setPositions(t){let e=t.length-3,n=new Float32Array(2*e);for(let s=0;s<e;s+=3)n[2*s]=t[s],n[2*s+1]=t[s+1],n[2*s+2]=t[s+2],n[2*s+3]=t[s+3],n[2*s+4]=t[s+4],n[2*s+5]=t[s+5];return super.setPositions(n),this}setColors(t){let e=t.length-3,n=new Float32Array(2*e);for(let s=0;s<e;s+=3)n[2*s]=t[s],n[2*s+1]=t[s+1],n[2*s+2]=t[s+2],n[2*s+3]=t[s+3],n[2*s+4]=t[s+4],n[2*s+5]=t[s+5];return super.setColors(n),this}setFromPoints(t){let e=t.length-1,n=new Float32Array(6*e);for(let s=0;s<e;s++)n[6*s]=t[s].x,n[6*s+1]=t[s].y,n[6*s+2]=t[s].z||0,n[6*s+3]=t[s+1].x,n[6*s+4]=t[s+1].y,n[6*s+5]=t[s+1].z||0;return super.setPositions(n),this}fromLine(t){let e=t.geometry;return this.setPositions(e.attributes.position.array),this}};var zl=class extends qs{constructor(t=new Ys,e=new gi({color:Math.random()*16777215})){super(t,e),this.isLine2=!0,this.type="Line2"}};var Vl=class extends wi{constructor(){super(),this.name="RoomEnvironment",this.position.y=-3.5;let t=new Rn;t.deleteAttribute("uv");let e=new Yn({side:we}),n=new Yn,s=new Bi(16777215,900,28,2);s.position.set(.418,16.199,.3),this.add(s);let r=new ge(t,e);r.position.set(-.757,13.219,.717),r.scale.set(31.713,28.305,28.591),this.add(r);let a=new Pi(t,n,6),o=new ve;o.position.set(-10.906,2.009,1.846),o.rotation.set(0,-.195,0),o.scale.set(2.328,7.905,4.651),o.updateMatrix(),a.setMatrixAt(0,o.matrix),o.position.set(-5.607,-.754,-.758),o.rotation.set(0,.994,0),o.scale.set(1.97,1.534,3.955),o.updateMatrix(),a.setMatrixAt(1,o.matrix),o.position.set(6.167,.857,7.803),o.rotation.set(0,.561,0),o.scale.set(3.927,6.285,3.687),o.updateMatrix(),a.setMatrixAt(2,o.matrix),o.position.set(-2.017,.018,6.124),o.rotation.set(0,.333,0),o.scale.set(2.002,4.566,2.064),o.updateMatrix(),a.setMatrixAt(3,o.matrix),o.position.set(2.291,-.756,-2.621),o.rotation.set(0,-.286,0),o.scale.set(1.546,1.552,1.496),o.updateMatrix(),a.setMatrixAt(4,o.matrix),o.position.set(-2.193,-.369,-5.547),o.rotation.set(0,.516,0),o.scale.set(3.875,3.487,2.986),o.updateMatrix(),a.setMatrixAt(5,o.matrix),this.add(a);let l=new ge(t,Zs(50));l.position.set(-16.116,14.37,8.208),l.scale.set(.1,2.428,2.739),this.add(l);let c=new ge(t,Zs(50));c.position.set(-16.109,18.021,-8.207),c.scale.set(.1,2.425,2.751),this.add(c);let u=new ge(t,Zs(17));u.position.set(14.904,12.198,-1.832),u.scale.set(.15,4.265,6.331),this.add(u);let d=new ge(t,Zs(43));d.position.set(-.462,8.89,14.52),d.scale.set(4.38,5.441,.088),this.add(d);let h=new ge(t,Zs(20));h.position.set(3.235,11.486,-12.541),h.scale.set(2.5,2,.1),this.add(h);let f=new ge(t,Zs(100));f.position.set(0,20,0),f.scale.set(1,.1,1),this.add(f)}dispose(){let t=new Set;this.traverse(e=>{e.isMesh&&(t.add(e.geometry),t.add(e.material))});for(let e of t)e.dispose()}};function Zs(i){return new Oi({color:0,emissive:16777215,emissiveIntensity:i})}window.THREE={WebGLRenderer:Il,Scene:wi,PerspectiveCamera:Ie,OrthographicCamera:li,Group:Xn,Object3D:ve,Mesh:ge,Points:Mr,Line:Li,LineSegments:yr,LineLoop:Sr,Sprite:vr,InstancedMesh:Pi,BufferGeometry:fe,BufferAttribute:ke,Float32BufferAttribute:Vt,InstancedBufferAttribute:Ri,SphereGeometry:Vr,PlaneGeometry:Fi,CircleGeometry:Ar,RingGeometry:zr,CylinderGeometry:Cs,ConeGeometry:Cr,BoxGeometry:Rn,TorusGeometry:kr,TubeGeometry:Gr,IcosahedronGeometry:Or,LatheGeometry:Br,ExtrudeGeometry:Fr,CapsuleGeometry:wr,Shape:Ds,Path:Ui,CatmullRomCurve3:Ps,QuadraticBezierCurve3:Di,CubicBezierCurve3:Is,LineCurve3:Ls,Curve:Ke,MeshBasicMaterial:Ai,MeshStandardMaterial:Yn,MeshPhysicalMaterial:Wr,MeshLambertMaterial:Oi,MeshPhongMaterial:Xr,PointsMaterial:As,LineBasicMaterial:Ii,LineDashedMaterial:qr,SpriteMaterial:Ts,ShaderMaterial:Ue,AmbientLight:Qr,DirectionalLight:jr,PointLight:Bi,HemisphereLight:Jr,SpotLight:$r,CanvasTexture:Er,DataTexture:Ci,Texture:Le,TextureLoader:Zr,WebGLRenderTarget:Ge,PMREMGenerator:Ws,Vector2:nt,Vector3:C,Vector4:ne,Quaternion:Je,Matrix3:Wt,Matrix4:Qt,Euler:nn,Color:Nt,Spherical:hi,Box3:De,Sphere:He,Plane:Ze,Ray:Sn,Raycaster:ea,MathUtils:Gi,Clock:na,Fog:mr,FogExp2:pr,AdditiveBlending:ra,NormalBlending:ui,MultiplyBlending:aa,CustomBlending:zo,DoubleSide:un,BackSide:we,FrontSide:Ln,SRGBColorSpace:Ye,LinearSRGBColorSpace:Ei,ACESFilmicToneMapping:ca,NoToneMapping:on,LinearToneMapping:la,LinearFilter:Te,NearestFilter:Ee,LinearMipmapLinearFilter:Un,RepeatWrapping:_s,ClampToEdgeWrapping:hn,MirroredRepeatWrapping:xs,DynamicDrawUsage:Yc,PCFSoftShadowMap:Bo,PCFShadowMap:zi,TOUCH:In,MOUSE:Pn,OrbitControls:Nl,Line2:zl,LineGeometry:Ys,LineMaterial:gi,LineSegments2:qs,LineSegmentsGeometry:mi,RoomEnvironment:Vl};})();
 </script>
-<script>
-/* stage3d.js — 송쌤과학 8단원 공용 3D 무대 (window.THREE = three.js r186 부분 집합 필요)
+<script>/* stage3d.js — 송쌤과학 8단원 공용 3D 무대 (window.THREE = three.js r186 부분 집합 필요)
    다섯 실험실이 같은 조작감(끌어서 돌리기·확대)·같은 이름표·같은 저장 방식을 쓰도록 한 곳에 모았다.
    - 그릴 것이 바뀔 때만 그린다(invalidate). 화면 밖·숨은 탭에서는 멈춘다.
    - 이름표는 HTML(글꼴·테마 그대로), 결과 저장용 snapshot({bg, labels, pixelRatio})은 이름표까지 한 장의 canvas로 돌려준다.
@@ -6113,13 +6298,11 @@ void main() {
   }
   global.UnitNav = { mount, LABS, HUB };
 })(window);
-
 </script>
-<script>
-/* ───────────────────────── 과학 값 한 곳: 광원·조도 모형 · 별 목록 · 등급 계산 · 아이콘 ─────────────────────────
+<script>/* ───────────────────────── 과학 값 한 곳: 광원·조도 모형 · 별 목록 · 등급 계산 · 아이콘 ─────────────────────────
    과학 진실층(§5.5.5): 이 파일의 값과 함수만 수치를 만든다. 장면·표·그래프·저장 이미지·간이 실험이 모두 여기서 값을 읽는다. */
-const APP_VERSION = '2.0.1';
-const APP_DATE = '2026-12-09';
+const APP_VERSION = '2.1.0';
+const APP_DATE = '2026-12-20';
 const LAB_ID = 'starbright';
 const LAB_TITLE = '별의 밝기';
 const LAB_FILE = '별의밝기';
@@ -6156,14 +6339,14 @@ const STARS = [
   { id: 'rigel', name: '리겔', alias: '오리온자리 β', m: 0.1, M: -7.0, sp: 'B', ang: 62 },
 ];
 const STAR_BY = Object.fromEntries(STARS.map(s => [s.id, s]));
-const SP_NAME = { B: '청백색', A: '흰색', F: '황백색', G: '노란색', K: '주황색', M: '붉은색' };
+const SP_NAME = { B: '청백색', A: '흰색', F: '황백색', G: '황색 계열', K: '주황색', M: '붉은색' };
 const PC_LY = 3.26;            // 1 pc ≈ 3.26 광년
 const EYE_LIMIT = 6;           // 맨눈으로 볼 수 있는 가장 어두운 별 ≈ 6등급
 const D_STAR_MIN = 1, D_STAR_MAX = 2000;   // 생각 실험으로 옮길 수 있는 거리(pc)
 function distOf(m, M) { return Math.pow(10, (m - M + 5) / 5); }            // 등급 → 거리(pc)
 function magAt(M, d) { return M + 5 * Math.log10(d / 10); }                // 거리 d(pc)에 둘 때의 겉보기 등급
 function ratioOf(dm) { return Math.pow(10, 0.4 * Math.abs(dm)); }          // 등급 차 → 밝기 비(1등급 ≈ 2.5배, 5등급 = 100배)
-function zoneOf(m, M) { const d = m - M; return Math.abs(d) < 0.05 ? 'ring' : d < 0 ? 'in' : 'out'; }
+function zoneOf(m, M) { const d = m - M; return Math.abs(d) < 1e-9 ? 'ring' : d < 0 ? 'in' : 'out'; }
 const ZONE_TXT = { in: '10 pc보다 가까워요', ring: '10 pc에 있어요', out: '10 pc보다 멀어요' };
 const ZONE_SHORT = { in: '10 pc 안', ring: '10 pc 고리', out: '10 pc 밖' };
 /* 교과서 해 보기의 별 (가)(나)(다) */
@@ -6179,6 +6362,7 @@ function fmtMag(m) { const v = Math.round(m * 10) / 10; return (v < 0 ? MINUS : 
 function fmtSigned(v, dig = 1) { return (v < 0 ? MINUS : '') + Math.abs(v).toFixed(dig); }
 function fmtPc(d) {
   if (d < 0.001) return '1 AU';
+  if (Math.abs(d-10)<0.5 && Math.abs(d-10)>1e-9) return d.toFixed(Math.abs(d-10)<0.05 ? 3 : 1)+' pc';
   if (d < 10) return d.toFixed(1) + ' pc';
   if (d < 100) return Math.round(d) + ' pc';
   return String(Math.round(d / 10) * 10).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + ' pc';
@@ -6201,7 +6385,7 @@ function fmtNum(v) { return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
 function fracOf(ratio) {
   if (ratio >= 0.999) { const k = Math.round(ratio); return Math.abs(ratio - k) < 0.02 ? (k === 1 ? '1' : `${k}`) : ratio.toFixed(2); }
   const inv = 1 / ratio, n = Math.round(Math.sqrt(inv));
-  if (n >= 2 && Math.abs(inv - n * n) / (n * n) < 0.03) return `1/${n * n}`;
+  if (n >= 2 && Math.abs(inv - n * n) / (n * n) < 1e-9) return `1/${n * n}`;
   return '';
 }
 function escapeHtml(s) { return String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
@@ -6296,7 +6480,7 @@ class BenchScene {
   get vb() { return this.crop || (this.o.strip ? [-215, -350, 1400, 800] : [-215, -335, 1400, 480]); }
   /* v2.0 — 3D 보기일 때: 평면 그림은 아래 ‘종이판’ 띠만 보여 준다. viewBox만 바꾸므로 그림·값·기록은 그대로다 */
   setCrop(on) {
-    this.crop = on ? [-215, 150, 1400, 300] : null;
+    this.crop = on ? [-215, 150, 1400, 300] : [-205,-352,1380,500];
     this.svg.setAttribute('viewBox', this.vb.join(' ')); this.svg.classList.toggle('strip-only', !!on);
     const g = this.svg.querySelector('.sensor-grab'); if (g) g.setAttribute('tabindex', on ? -1 : 0);   // 가려진 센서에는 포커스가 가지 않게(3D 손잡이가 대신한다)
     this.fitText();
@@ -6444,7 +6628,7 @@ class BenchScene {
         back += `<polygon class="beam-ref" points="${pts(ring)}"/>`;
         const lt = R(rh, -rh);
         const rb = R(rh, rh);
-        if (!this.o.mini || this.o.refLabel) back += `<text class="beam-ref-t" x="${f1(rb[0])}" y="${f1(rb[1] - 12)}">20 cm · 1칸</text>`;
+        if (d > 415 && (!this.o.mini || this.o.refLabel)) back += `<text class="beam-ref-t" x="${f1(rb[0])}" y="${f1(rb[1] - 12)}">20 cm · 1칸</text>`;
       }
       // 가장자리 광선 4개 + 방향 화살표
       for (const q of [bf, bb, tb, tf]) {
@@ -6465,8 +6649,8 @@ class BenchScene {
       if (grid) front += `<path class="beam-grid" d="${grid}"/>`;
       front += `<polygon class="beam-face-edge" points="${pts([bf, bb, tb, tf])}"/>`;
       const n2 = beamCells(d);
-      const lab = [(tf[0] + tb[0]) / 2, (tf[1] + tb[1]) / 2];
-      front += `<text class="beam-t" x="${f1(lab[0])}" y="${f1(lab[1] - 14)}">빛 다발 ${fmtCells(n2)}</text>`;
+      const lab = [Math.min(this.port?964:1020,(tf[0] + tb[0]) / 2), (tf[1] + tb[1]) / 2];
+      front += `<text class="beam-t" x="${f1(lab[0])}" y="${f1(Math.min(-209,lab[1] - 17))}">빛 다발 ${fmtCells(n2)}</text>`;
     }
     this.g('beam-back').innerHTML = back;
     this.g('beam-front').innerHTML = front;
@@ -6477,8 +6661,8 @@ class BenchScene {
     const pl = (x, yTop) => `<polyline class="b-plumb" points="${pts([P(x, yTop, 0), P(x, 0, 0), P(x, y1, wt)])}"/>`;
     const span = `<polygon class="b-span" points="${pts([P(0, y1, -122), P(d, y1, -122), P(d, y1, wt), P(0, y1, wt)])}"/>`;
     const mk = P(d, y1, -97), mk2 = P(d, y1, -122);
-    const tag = P(d, 0, -222);
-    const tw = this.o.mini ? 150 : 140;
+    const tag = P(d, 0, -222); tag[0]=Math.min(tag[0],1060);tag[1]=73;
+    const tw = 178;
     this.g('guide').innerHTML = `${span}${pl(0, 124)}${pl(d, 125)}
       <line class="b-marker" x1="${f1(mk[0])}" y1="${f1(mk[1])}" x2="${f1(mk2[0])}" y2="${f1(mk2[1])}"/>
       <g class="b-tag" transform="translate(${f1(tag[0])} ${f1(tag[1])})">
@@ -6490,9 +6674,9 @@ class BenchScene {
     if (this.o.labels) {
       const lampLbl = `<text class="lbl" x="-196" y="-312">광원 장치 <tspan class="lbl-sub">· ${LAMPS[s.lamp].name}</tspan></text><polyline class="lbl-line" points="-110,-302 -110,-288 ${f1(bc[0] - 18)},${f1(bc[1] - 20)}"/>`;
       const sp = P(d + 76, 146, -25);
-      const sensLbl = `<text class="lbl" x="${f1(sp[0] + 14)}" y="${f1(sp[1] - 6)}">조도 센서</text>`;
+      const sensLbl = d>835 ? "" : `<text class="lbl" x="${f1(sp[0] + 14)}" y="${f1(sp[1] - 6)}">↔ 조도 센서</text>`;
       const tp = P(1043, 72, -146);
-      const tapeLbl = d < 890 ? `<text class="lbl" x="${f1(tp[0] - 10)}" y="${f1(tp[1] - 16)}">줄자</text>` : '';
+      const tapeLbl = d < 890 ? `<text class="lbl" x="${f1(tp[0] - 10)}" y="${f1(tp[1] - 30)}">줄자</text>` : '';
       this.g('label').innerHTML = lampLbl + sensLbl + tapeLbl;
     } else this.g('label').innerHTML = '';
     if (this.o.strip) this.renderStrip(d, Elamp, Eroom, read);
@@ -6575,7 +6759,7 @@ class BenchScene {
       let q = `<rect class="strip-bg" x="-1615" y="150" width="4200" height="1100"/><line class="strip-line" x1="-1615" y1="150" x2="2585" y2="150"/>`;
       q += boardP(-40, D_REF, '20 cm', '기준', false) + boardP(330, d, `${f1(d / 10)} cm`, '지금', true);
       q += `<text class="rd-v" x="560" y="262">${fmtCells(n2)}</text><text class="rd-s" x="560" y="306">넓이</text>`;
-      q += `<text class="rd-v" x="560" y="400">${isRef ? '1배' : fmtTimes(r)}</text><text class="rd-s" x="560" y="444">1칸의 빛</text>`;
+      q += `<text class="rd-v" x="560" y="400">${isRef ? '1배' : fmtTimes(r)}</text><text class="rd-s" x="560" y="444">광원 조도</text>`;
       G.innerHTML = q; return;
     }
     const cy = 322;
@@ -6586,7 +6770,7 @@ class BenchScene {
     const X = 360;
     const row = (yy, k1, v, sub) => `<text class="rd-k" x="${X}" y="${yy}">${k1}</text><text class="rd-v" x="${X}" y="${yy + 44}">${v}</text>${sub ? `<text class="rd-s" x="${X}" y="${yy + 72}">${sub}</text>` : ''}`;
     s += row(222, '빛 다발이 비추는 넓이', fmtCells(n2), isRef ? '기준' : `20 cm일 때의 ${fmtTimes(n2)}`);
-    s += row(328, '같은 넓이(1칸)에 들어오는 빛', isRef ? '1배' : fmtTimes(r), isRef ? '기준' : '20 cm일 때와 비교');
+    s += row(328, '광원에 의한 중심 조도', isRef ? '1배' : fmtTimes(r), isRef ? '기준' : '20 cm일 때와 비교');
     s += `<rect class="board-sensor" x="${X}" y="420" width="18" height="18"/><text class="rd-s" x="${X + 28}" y="435">점선 네모 = 센서 면(1칸)</text>`;
     const X2 = 800;
     s += `<text class="rd-k" x="${X2}" y="222">센서 값</text><text class="rd-big" x="${X2}" y="286"><tspan class="num">${fmtNum(read)}</tspan><tspan class="rd-unit" dx="6">lx</tspan></text>
@@ -6607,7 +6791,7 @@ class BenchScene {
       const p = toSvg(e); if (!p) return;
       e.preventDefault();
       this.stopTween();
-      if (onTape && !grab) { this.setD(Math.round(p.x / 10) * 10, true); return; }
+      if (onTape && !grab) { this.setD(Math.round((p.x - PKX * (e.target.closest('.b-tick-t')?-150:-110)) / 10) * 10, true); return; }
       const off = p.x - this.s.d;
       grab.classList.add('lift'); svg.classList.add('dragging');
       try { grab.setPointerCapture(e.pointerId); } catch (er) { }
@@ -6631,6 +6815,7 @@ class BenchScene {
     return true;
   }
   setD(d, animate = false) {
+    if (!animate) this.stopTween();
     d = clamp(d, D_MIN, D_MAX);
     if (animate && !REDUCED && Math.abs(d - this.s.d) > 5) return this.animateTo(d);
     if (d === this.s.d) return;
@@ -6641,11 +6826,11 @@ class BenchScene {
   /* 다시 그릴 때 포커스를 잃지 않게 */
   refocus(fn) { fn(); }
   animateTo(d) {
-    this.stopTween();
+    this.stopTween();this.destination=d;
     const from = this.s.d, t0 = performance.now(), dur = 460;
     const step = now => {
       const t = Math.min(1, (now - t0) / dur);
-      this.s.d = Math.round(lerp(from, d, easeOut(t)));
+      this.s.d = Math.round(lerp(from, d, easeOut(t))/10)*10;
       if (t >= 1) this.s.d = d;
       this.refocus(() => this.render());
       this.onChange(t >= 1 ? 'd' : 'tween');
@@ -6665,7 +6850,7 @@ class BenchScene {
   destroy() { this.stopTween(); if (this.ro) this.ro.disconnect(); }
 }
 function fmtCells(n2) { return (Math.abs(n2 - Math.round(n2)) < 0.01 ? Math.round(n2) : n2.toFixed(2)) + '칸'; }
-function fmtTimes(v) { if (Math.abs(v - Math.round(v)) < 0.01 && v >= 1) return Math.round(v) + '배'; const fr = fracOf(v); return (v < 1 && fr ? fr + '배' : (v < 1 ? v.toFixed(2) : v.toFixed(2)) + '배'); }
+function fmtTimes(v) { if(!Number.isFinite(v))return '비교 불가';if(v===0)return '0배';if(v<0.005)return '0.005배 미만';if (Math.abs(v - Math.round(v)) < 0.01 && v >= 1) return Math.round(v) + '배'; const fr = fracOf(v); return (v < 1 && fr ? fr + '배' : (v < 1 ? v.toFixed(2) : v.toFixed(2)) + '배'); }
 
 /* ───────────────────────── 실험대 3D: 빛 다발이 사각뿔로 퍼지는 모습 (v2.0) ─────────────────────────
    공용 무대 Stage3D(src/vendor/stage3d.js) 위에 **그리기만** 한다. 값은 모두 data.js의 함수(lampLux·sensorRead·beamHalf·beamCells)와
@@ -7055,7 +7240,7 @@ class SkyScene {
     for (const d of [1, 10, 100, 1000]) {
       const q = polar(rOf(d), H + 3.5);
       s += `<text class="k-ring-t${d === 10 ? ' ten' : d === 1000 ? ' far' : ''}" x="${f1(q[0] + 4)}" y="${f1(q[1] + 5)}">${fmtNum(d)} pc</text>`;
-      if (d === 1000) s += `<text class="k-ring-t far-p" x="1194" y="${f1(q[1] + 13)}" text-anchor="end">${fmtNum(d)} pc</text>`;   // 휴대폰 폭: 글자가 커져 오른쪽 끝이 잘리지 않게 오른쪽 맞춤
+      if (d === 1000) s += `<text class="k-ring-t far-p" x="1170" y="${f1(q[1] - 24)}" text-anchor="end">${fmtNum(d)} pc</text>`;   // 휴대폰 폭: 글자가 커져 오른쪽 끝이 잘리지 않게 오른쪽 맞춤
     }
     const q10 = polar(R10, -H - 3);
     s += `<text class="k-ten-note" x="${f1(q10[0] - 6)}" y="${f1(q10[1] - 2)}">절대 등급의 기준 거리</text>`;
@@ -7109,13 +7294,13 @@ class SkyScene {
         if (r > 90) ghost += `<text class="k-dist-t" x="${f1(mx + (x >= SKY.cx ? 12 : -12))}" y="${f1(my)}" text-anchor="${x >= SKY.cx ? 'start' : 'end'}">${fmtPc(d)}</text>`;
       }
       // 이름표는 지구에서 뻗는 방향(바깥/안쪽)에 둔다. 10 pc에 모이면 이웃끼리 번갈아 바깥·안쪽
-      const near = r < 95, out = S.t > 0.5 ? !(i % 2) : r + rc + 64 < 590;
+      const near = r < 95, out = S.t >= 1 ? !(i % 2) : r + rc + 64 < 590;
       const [cxL, cyL] = polar(out ? r + rc + 30 : r - rc - 32, a);
       const lx = near ? x + rc + 12 : cxL, anc = near ? ' style="text-anchor:start"' : '';
       const ly = near ? y - 4 : cyL - 3, ly2 = ly + 21;
       const nm = this.o.mini ? st.name : st.name;
-      const faintTxt = m > EYE_LIMIT ? ' · 맨눈으로 안 보임' : '';
-      stars += `<g class="star-g${sel ? ' sel' : ''}${m > EYE_LIMIT ? ' faint' : ''}" data-id="${st.id}" tabindex="0" role="button" aria-label="${st.name}: ${S.t > 0.5 ? '절대' : '겉보기'} 등급 ${fmtMag(m)}, 거리 ${fmtPc(d)}. 선택한 뒤 ↑↓ 키로 거리 바꾸기" aria-pressed="${sel}">
+      const faintTxt = m > EYE_LIMIT ? ' · 맨눈 관측 어려움' : '';
+      stars += `<g class="star-g${sel ? ' sel' : ''}${m > EYE_LIMIT ? ' faint' : ''}" data-id="${st.id}" tabindex="0" role="button" aria-label="${st.name}: ${S.t >= 1 ? '절대' : '겉보기'} 등급 ${fmtMag(m)}, 거리 ${fmtPc(d)}. 선택한 뒤 ↑↓ 키로 거리 바꾸기" aria-pressed="${sel}">
         <circle class="hit" cx="${f1(x)}" cy="${f1(y)}" r="${f1(Math.max(24, rc + 10, 20 * (this.px || 1)))}"/>
         ${this.starGlyph(st, x, y, m, { cap })}
         ${sel ? `<circle class="k-sel" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rc + 9)}"/>` : ''}
@@ -7127,7 +7312,7 @@ class SkyScene {
     this.g('ghost').innerHTML = ghost;
     this.g('stars').innerHTML = stars;
     const t = S.t;
-    this.g('note').innerHTML = `<text class="k-view-t" x="22" y="64">${t > 0.5 ? '모든 별을 10 pc에 두었을 때 → 절대 등급' : '지구에서 본 밝기 → 겉보기 등급'}</text>` +
+    this.g('note').innerHTML = `<text class="k-view-t" x="22" y="64">${t >= 1 ? '10 pc에서의 밝기 → 절대 등급' : '지구에서 본 밝기 → 겉보기 등급'}</text>` +
       (this.pulse ? `<circle class="k-pulse" cx="${f1(this.pulse[0])}" cy="${f1(this.pulse[1])}" r="${f1(this.pulse[2])}"/>` : '');
     if (this.o.strip) this.renderRuler();
     this.refocus(fk);
@@ -7146,11 +7331,11 @@ class SkyScene {
     }
     s += `<text class="ru-end" x="${X0 - 14}" y="${Y + 6}" text-anchor="end">밝다</text><text class="ru-end" x="${X1 + 12}" y="${Y + 6}" text-anchor="start">어둡다</text>`;
     const xe = X(EYE_LIMIT);
-    s += `<line class="ru-eye" x1="${f1(xe)}" y1="${Y - 44}" x2="${f1(xe)}" y2="${Y + 12}"/><text class="ru-eye-t" x="${f1(xe + 6)}" y="${Y - 34}">맨눈 한계</text>`;
+    s += `<line class="ru-eye" x1="${f1(xe)}" y1="${Y - 44}" x2="${f1(xe)}" y2="${Y + 12}"/><text class="ru-eye-t" x="${f1(xe + 6)}" y="${Y - 34}">맨눈 약 6등급</text>`;
     const xm = X(m), xM = X(M), off = m < lo;
     const col = `sp-${st.sp}`;
     // 겉보기(●)에서 절대(○)로: 10 pc로 옮기면 — 절대 등급이 더 크면(○가 오른쪽) 어두워지고, 더 작으면 밝아진다
-    const dm = M - m, same = Math.abs(dm) < 0.05;
+    const dm = M - m, same = Math.abs(dm) < 1e-9;
     if (!same) {
       const top = Y - 40, mid = (xm + xM) / 2, r = ratioOf(dm);
       s += `<path class="ru-arrow" d="M${f1(xm)} ${Y - 12}Q${f1(mid)} ${top - 8} ${f1(xM)} ${Y - 12}"/>`;
@@ -7158,9 +7343,10 @@ class SkyScene {
       s += `<path class="ru-arrow-h" d="M${f1(ax)} ${ay}l${f1(-9 * Math.cos(ang - 0.45))} ${f1(-9 * Math.sin(ang - 0.45))}M${f1(ax)} ${ay}l${f1(-9 * Math.cos(ang + 0.45))} ${f1(-9 * Math.sin(ang + 0.45))}"/>`;
       const say = r < 1.05 ? '10 pc로 옮겨도 밝기가 거의 같아요' : `10 pc로 옮기면 ${fmtRatio(r)} ${dm > 0 ? '어두워져요' : '밝아져요'}`;
       s += `<text class="ru-diff" x="${f1(clamp(mid, 330, 1030))}" y="${top - 16}">${say} (등급 차 ${fmtSigned(Math.abs(dm))})</text>`;
-    } else s += `<text class="ru-diff" x="${f1(clamp(xm, 330, 1030))}" y="${Y - 56}">10 pc에 있으면 겉보기 등급 = 절대 등급</text>`;   // 화살표 문장과 같은 높이(‘맨눈 한계’ 글자와 겹치지 않게)
+    } else s += `<text class="ru-diff" x="${f1(clamp(xm, 330, 1030))}" y="${Y - 56}">10 pc에 있으면 겉보기 등급 = 절대 등급</text>`;   // 화살표 문장과 같은 높이(‘맨눈 약 6등급’ 글자와 겹치지 않게)
     s += `<circle class="ru-abs ${col}" cx="${f1(xM)}" cy="${Y}" r="9"/>`;
     s += `<circle class="ru-app ${col}" cx="${f1(xm)}" cy="${Y}" r="${same ? 5 : 8}"/>`;
+    if(m>hi)s+=`<text class="ru-off" x="${X1-6}" y="${Y-14}" text-anchor="end">${fmtMag(m)} ▶</text>`;
     if (off) s += `<text class="ru-off" x="${X0 + 4}" y="${Y - 14}">◀ ${fmtMag(m)}</text>`;
     s += `<g class="ru-legend"><circle class="ru-app-l" cx="${X0 + 6}" cy="${Y + 56}" r="6"/><text class="ru-leg-t" x="${X0 + 18}" y="${Y + 61}">지금 보이는 밝기(겉보기 ${fmtMag(m)})</text>
       <circle class="ru-abs-l" cx="${X0 + 336}" cy="${Y + 56}" r="6"/><text class="ru-leg-t" x="${X0 + 348}" y="${Y + 61}">10 pc에 둘 때(절대 ${fmtMag(M)})</text></g>`;
@@ -7190,7 +7376,7 @@ class SkyScene {
       if (P.checked) {
         const dT = distOf(it.m, it.M), [gx, gy] = polar(rOf(dT), pos.a);
         const fake = { sp: STAR_BY[it.ref] ? STAR_BY[it.ref].sp : 'A' };
-        ghost += `<line class="k-true-line" x1="${f1(x)}" y1="${f1(y)}" x2="${f1(gx)}" y2="${f1(gy)}"/>${this.starGlyph(fake, gx, gy, it.m)}<text class="k-true-t" x="${f1(gx + 14)}" y="${f1(gy + 26)}">실제 ${fmtPc(dT)}</text>`;
+        ghost += `<line class="k-true-line" x1="${f1(x)}" y1="${f1(y)}" x2="${f1(gx)}" y2="${f1(gy)}"/>${this.starGlyph(fake, gx, gy, it.m)}<text class="k-true-t" x="${f1(gx + 14)}" y="${f1(gy + 26)}">추정 ${fmtPc(dT)}</text>`;
       }
       stars += `<g class="tok-g${this.drag && this.drag.key === it.key ? ' lift' : ''}${res === true ? ' ok' : res === false ? ' bad' : ''}" data-key="${it.key}" tabindex="0" role="button" aria-label="별 (${it.key}): 겉보기 ${fmtMag(it.m)}, 절대 ${fmtMag(it.M)}. 놓은 곳 ${ZONE_SHORT[P.zone[it.key]] || '없음'}">
         <circle class="hit" cx="${f1(x)}" cy="${f1(y)}" r="${f1(Math.max(30, 22 * (this.px || 1)))}"/>
@@ -7259,7 +7445,7 @@ class SkyScene {
   }
   moveStar(st, d, a) {
     const was = this.dCur(st);
-    this.s.dist[st.id] = d; if (a != null) this.s.ang[st.id] = a;
+    if(Math.abs(Math.log10(d)-1)<0.011)d=10; this.s.dist[st.id] = d; if (a != null) this.s.ang[st.id] = a;
     if (d === 10 && Math.abs(was - 10) > 0.01) this.flash(polar(R10, this.aCur(st)));
     this.render(); this.onChange('move');
   }
@@ -7294,7 +7480,7 @@ class SkyScene {
     this.s.view = v;
     const to = v === 'abs' ? 1 : 0, from = this.s.t;
     if (this.anim) cancelAnimationFrame(this.anim);
-    if (REDUCED) { this.s.t = to; this.render(); this.onChange('view'); return; }
+    if (REDUCED) { this.anim=null;this.s.t = to; this.render(); this.onChange('view'); return; }
     const t0 = performance.now(), dur = 900;
     const step = now => {
       const k = Math.min(1, (now - t0) / dur);
@@ -7377,8 +7563,8 @@ class SkyScene {
     const st = STAR_BY[this.s.sel] || this.stars[0], d = this.dDisp(st), m = this.mDisp(st);
     const movedTxt = this.stars.filter(x => this.moved(x)).map(x => `${x.name} ${fmtPc(this.dCur(x))}`).join(', ');
     return {
-      cond: `보기: ${this.s.t > 0.5 ? '모든 별을 10 pc에 둔 밝기(절대 등급)' : '지구에서 본 밝기(겉보기 등급)'}${movedTxt ? ` · 생각 실험으로 옮긴 별: ${movedTxt}` : ''}`,
-      state: `${st.name} — 거리 ${fmtPc(d)} · 지금 보이는 등급 ${fmtMag(m)} · 절대 등급 ${fmtMag(st.M)} · ${ZONE_TXT[zoneOf(this.s.t > 0.5 ? st.M : m, st.M)]}`,
+      cond: `보기: ${this.s.t >= 1 ? '모든 별을 10 pc에 둔 밝기(절대 등급)' : '지구에서 본 밝기(겉보기 등급)'}${movedTxt ? ` · 생각 실험으로 옮긴 별: ${movedTxt}` : ''}`,
+      state: `${st.name} — 거리 ${fmtPc(d)} · 지금 보이는 등급 ${fmtMag(m)} · 절대 등급 ${fmtMag(st.M)} · ${ZONE_TXT[zoneOf(m, st.M)]}`,
     };
   }
   destroy() { if (this.anim) cancelAnimationFrame(this.anim); if (this.ro) this.ro.disconnect(); }
@@ -7635,7 +7821,7 @@ class Sky3D {
       const rr = so.pos.length(); this.distL.on = rr > .9; this.distL.set(fmtPc(sc.dDisp(so.st))).at(so.pos.x / 2, so.pos.y / 2, so.pos.z / 2);
       this.homeL.on = so.homeRing.visible; this.homeL.at(so.home);
     } else { this.distL.on = false; this.homeL.on = false; }
-    const title = S.t > 0.5 ? '모든 별을 10 pc에 두었을 때 → 절대 등급' : '지구에서 본 밝기 → 겉보기 등급';
+    const title = S.t >= 1 ? '10 pc에서의 밝기 → 절대 등급' : '지구에서 본 밝기 → 겉보기 등급';
     if (this._title !== title) { this._title = title; this.note.lastChild.textContent = title; this.zones = null; }
     this.m = { sel: S.sel, t: S.t, view: S.view, n: vis.size, title, stars: m };
     st.invalidate();
@@ -7690,7 +7876,14 @@ class Sky3D {
     for (const o of this.stars) { if (!o.on) { o.p = null; continue; } o.p = scr(o.pos); o.sx = o.p.x; o.sy = o.p.y; if (o.p.ok) placed.push({ x0: o.sx - o.g, x1: o.sx + o.g, y0: o.sy - o.g, y1: o.sy + o.g, k: 2 }); }
     const so = this.byId[S.sel], son = !!(so && so.on), list = this.stars.filter(o => o.on && o !== so);
     if (son) place(so, so.label, so.p, so.g + 8, ['top', 'right', 'left', 'bottom']);
-    for (const o of list) place(o, o.label, o.p, o.g, ['top', 'right', 'left', 'bottom']);
+    for (const o of list) {
+      place(o, o.label, o.p, o.g, ['top', 'right', 'left', 'bottom']);
+      const box=o.box;
+      const skip=box && w<560 && list.length>1 && (box.x0<2||box.x1>w-2||box.y0<44||box.y1>h-42||placed.slice(0,-1).some(b=>box.x1>b.x0 && box.x0<b.x1 && box.y1>b.y0&&box.y0<b.y1));
+      o.label.el.style.visibility=skip?'hidden':'';
+      if(skip){placed.pop();o.box=null;}
+    }
+    if(son)so.label.el.style.visibility='';
     place(this._e || (this._e = { anchor: 'bottom' }), this.earthL, eP, eg, ['bottom', 'left', 'right', 'top']);
     if (son) {
       place(this._d || (this._d = { anchor: 'right' }), this.distL, scr(this.distL.pos), 2, ['right', 'left', 'top', 'bottom']);
@@ -7761,36 +7954,37 @@ class CamMeter {
   hasALS() { return 'AmbientLightSensor' in window; }
   async start(video) {
     this.video = video || this.video;
-    this.stop(true);
+    this.stop(true); const epoch=this.epoch;
     this.err = ''; this.busy = true; this.onState();
     try {
-      if (this.src === 'als') { await this.startALS(); return; }
+      if (this.src === 'als') { await this.startALS(epoch); return; }
       if (!this.hasCam()) throw Object.assign(new Error('nocam'), { name: 'NotSupportedError' });
       const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: this.facing }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
-      this.stream = st; this.track = st.getVideoTracks()[0];
+      if(epoch!==this.epoch){st.getTracks().forEach(t=>t.stop());return;} this.stream = st; this.track = st.getVideoTracks()[0];
       this.video.srcObject = st; this.video.muted = true; this.video.setAttribute('playsinline', '');
-      await this.video.play().catch(() => { });
+      await this.video.play(); if(epoch!==this.epoch)return;
       this.caps = this.track.getCapabilities ? this.track.getCapabilities() : {};
       this.on = true; this.locked = false; this.buf = []; this.val = null;
       this.cv = document.createElement('canvas'); this.cv.width = CAM_W; this.cv.height = CAM_H;
       this.ctx = this.cv.getContext('2d', { willReadFrequently: true });
       this.timer = setInterval(() => this.sample(), 1000 / CAM_HZ);
     } catch (e) {
-      this.on = false;
+      if(epoch!==this.epoch)return; this.stop(true);this.onState();
       this.err = e.name === 'NotAllowedError' || e.name === 'SecurityError' ? 'denied' : e.name === 'NotFoundError' || e.name === 'OverconstrainedError' ? 'nodevice' : e.name === 'NotReadableError' ? 'busy' : e.name === 'NotSupportedError' ? 'unsupported' : 'other';
-    } finally { this.busy = false; this.onState(); }
+    } finally { if(epoch===this.epoch || !this.busy){this.busy = false; this.onState();} }
   }
-  async startALS() {
+  async startALS(epoch) {
     try {
       if (navigator.permissions) { try { const p = await navigator.permissions.query({ name: 'ambient-light-sensor' }); if (p.state === 'denied') throw Object.assign(new Error('denied'), { name: 'NotAllowedError' }); } catch (e) { if (e.name === 'NotAllowedError') throw e; } }
-      const s = new AmbientLightSensor({ frequency: 5 });
+      if(epoch!==this.epoch)return; const s = new AmbientLightSensor({ frequency: 5 });
       s.onreading = () => { this.push(s.illuminance, 0); };
       s.onerror = ev => { this.err = ev.error && ev.error.name === 'NotAllowedError' ? 'denied' : 'sensor'; this.stop(); };
       s.start(); this.als = s; this.on = true; this.buf = []; this.val = null; this.locked = true;
     } catch (e) { this.on = false; this.err = e.name === 'NotAllowedError' ? 'denied' : 'sensor'; }
-    finally { this.busy = false; this.onState(); }
+    finally { if(epoch===this.epoch || !this.busy){this.busy = false; this.onState();} }
   }
   stop(quiet) {
+    this.epoch=(this.epoch||0)+1;this.busy=false;
     clearInterval(this.timer); this.timer = 0;
     if (this.stream) this.stream.getTracks().forEach(t => t.stop());
     if (this.als) { try { this.als.stop(); } catch (e) { } this.als = null; }
@@ -7807,7 +8001,7 @@ class CamMeter {
     if (c.exposureTime && s.exposureTime) adv.exposureTime = s.exposureTime;
     if (c.iso && s.iso) adv.iso = s.iso;
     if (Array.isArray(c.whiteBalanceMode) && c.whiteBalanceMode.includes('manual')) adv.whiteBalanceMode = 'manual';
-    try { await t.applyConstraints({ advanced: [adv] }); this.locked = true; } catch (e) { this.locked = false; }
+    try { await t.applyConstraints({ advanced: [adv] }); this.locked = t.getSettings?.().exposureMode==='manual'; } catch (e) { this.locked = false; }
     this.buf = []; this.onState(); return this.locked;
   }
   async unlock() {
@@ -7828,7 +8022,7 @@ class CamMeter {
     try {
       if (c.exposureTime && c.exposureTime.max) {
         const lo = Math.max(c.exposureTime.min || 1, 1), hi = c.exposureTime.max, v = lo * Math.pow(hi / lo, k);
-        await t.applyConstraints({ advanced: [{ exposureMode: 'manual', exposureTime: v }] }); this.locked = true;
+        await t.applyConstraints({ advanced: [{ exposureMode: 'manual', exposureTime: v }] }); this.locked = t.getSettings?.().exposureMode==='manual';
       } else if (c.exposureCompensation) {
         const lo = c.exposureCompensation.min, hi = c.exposureCompensation.max;
         await t.applyConstraints({ advanced: [{ exposureCompensation: lo + (hi - lo) * k }] });
@@ -7838,7 +8032,7 @@ class CamMeter {
   }
   sample() {
     const v = this.video; if (!v || v.readyState < 2 || !this.ctx) return;
-    try { this.ctx.drawImage(v, 0, 0, CAM_W, CAM_H); } catch (e) { return; }
+    try { const k=Math.min(CAM_W,CAM_H)/Math.min(v.videoWidth,v.videoHeight), w=k*v.videoWidth,h=k*v.videoHeight; this.ctx.drawImage(v,(CAM_W-w)/2,(CAM_H-h)/2,w,h); } catch (e) { return; }
     const d = this.ctx.getImageData(0, 0, CAM_W, CAM_H).data;
     const cx = CAM_W / 2, cy = CAM_H / 2, R = Math.min(CAM_W, CAM_H) * CAM_ROI, R2 = R * R;
     let sum = 0, n = 0, clip = 0;
@@ -7925,12 +8119,12 @@ const MCQ = [
 
 const INQ = [
   {
-    id: 'q1', short: '거리가 2배, 3배일 때 빛의 세기',
-    q: '광원에서 조도 센서까지의 거리를 20 cm에서 40 cm, 60 cm로 늘렸을 때 빛의 세기는 각각 20 cm일 때의 몇 배가 되는지 쓰고, 그렇게 되는 까닭을 ‘빛이 비추는 넓이’를 이용하여 설명해 보자.',
+    id: 'q1', short: '거리와 조도 관찰',
+    q: '광원 A에서 교실 조명을 끄고 20 cm, 40 cm, 60 cm의 조도를 적어 보자. 40 cm와 60 cm에서 빛의 세기는 각각 20 cm일 때의 몇 배가 되는지 쓰고, 그렇게 되는 까닭을 ‘빛이 비추는 넓이’를 이용하여 설명해 보자.',
     src: '탐구 · 광원으로부터의 거리에 따른 빛의 세기',
     mini: { type: 'bench', title: '거리 바꾸기', how: '센서를 끌거나 아래 거리 단추를 눌러 20 · 40 · 60 cm에서 센서 값과 센서 면의 빛 다발 칸 수를 보세요.', strip: false, state: { d: 200, lamp: 'A', room: false, beam: true }, chips: [200, 400, 600] },
     hint: '간이 실험에서 센서를 20 cm → 40 cm → 60 cm로 옮기며 ‘빛 다발이 비추는 넓이’의 칸 수와 ‘센서 값’을 함께 보세요.',
-    model: '40 cm(거리 2배)에서는 <mark>1/4배</mark>, 60 cm(거리 3배)에서는 <mark>1/9배</mark>가 된다. 광원에서 나온 빛은 사방으로 퍼져 나가므로 거리가 2배, 3배가 되면 같은 양의 빛이 비추는 <mark>넓이가 4배, 9배</mark>로 넓어진다. 따라서 같은 넓이(센서)에 들어오는 빛의 양이 1/4, 1/9로 줄어들어, 빛의 세기는 <mark>거리의 제곱에 반비례</mark>한다.',
+    model: '조도는 차례로 1,000 lx, 250 lx, 약 111 lx였다. 40 cm(거리 2배)에서는 <mark>1/4배</mark>, 60 cm(거리 3배)에서는 <mark>1/9배</mark>가 된다. 광원에서 나온 빛은 사방으로 퍼져 나가므로 거리가 2배, 3배가 되면 같은 양의 빛이 비추는 <mark>넓이가 4배, 9배</mark>로 넓어진다. 따라서 같은 넓이(센서)에 들어오는 빛의 양이 1/4, 1/9로 줄어들어, 빛의 세기는 <mark>거리의 제곱에 반비례</mark>한다.',
   },
   {
     id: 'q3', short: '같은 세기로 측정된 두 광원',
@@ -7942,7 +8136,7 @@ const INQ = [
   },
   {
     id: 'q5', short: '(가)~(다)의 거리 비교',
-    q: '별 (가)~(다)의 겉보기 등급과 절대 등급이 표와 같을 때, 지구에서 가까운 별부터 순서대로 쓰고 그렇게 판단한 방법을 설명해 보자.',
+    q: '표를 보고 지구에서 가까운 별부터 순서를 예측해 보자. 아래 지도에 별을 놓고 확인한 결과를 10 pc 기준과 연결해 설명해 보자.',
     table: [['(가)', '−1.5', '1.4'], ['(나)', '1.1', '1.1'], ['(다)', '0.4', '−6.0']],
     src: '해 보기 · 별의 등급을 이용하여 별까지의 거리 비교하기',
     mini: { type: 'place', title: '10 pc 고리에 놓아 보기', how: '카드를 끌어 10 pc 고리의 안·위·밖에 놓아 보세요(카드를 누른 뒤 지도를 눌러도 돼요).' },
@@ -8004,10 +8198,10 @@ function theoryFig(kind) {
   return '';
 }
 const THEORY = [
-  { id: 'beam', k: '빛의 세기', title: '거리와 빛의 세기', fig: 'beam', def: '빛의 세기는 광원으로부터 거리의 제곱에 반비례해요.', body: ['광원에서 나온 빛은 사방으로 퍼져 나가요.', '거리가 2배, 3배가 되면 같은 빛이 비추는 넓이는 4배, 9배가 돼요.', '그래서 같은 넓이에 들어오는 빛의 세기는 1/4, 1/9로 줄어들어요.'], link: 'bench' },
-  { id: 'mag', k: '별의 등급', title: '별의 등급과 밝기', fig: 'ladder', def: '별의 밝기는 등급으로 나타내며, 숫자가 작을수록 밝은 별이에요.', body: ['히파르코스는 맨눈으로 가장 밝은 별을 1등급, 가장 어두운 별을 6등급으로 나누었어요.', '1856년 포그슨은 1등급인 별이 6등급인 별보다 100배 밝다는 것을 밝혔어요. 그래서 한 등급 차이는 약 2.5배예요.', '관측 기술이 발달하면서 1등급보다 밝은 별은 0, −1, −2 …, 6등급보다 어두운 별은 7, 8 … 등급으로 나타내게 되었어요. 그 사이 밝기는 1.5등급처럼 소수점으로 나타내요.'],
+  { id: 'beam', k: '빛의 세기', title: '거리와 빛의 세기', fig: 'beam', def: '점광원을 정면으로 향한 면에서, 그 광원에 의한 조도는 거리의 제곱에 반비례해요.', body: ['조도(lx)는 표면의 단위 넓이에 들어오는 빛의 양을 나타내요. 교실 조명을 끄고 광원만 비교해요.', '거리가 2배, 3배가 되면 같은 빛이 비추는 넓이는 4배, 9배가 돼요.', '그래서 같은 넓이에 들어오는 빛의 세기는 1/4, 1/9로 줄어들어요.'], link: 'bench' },
+  { id: 'mag', k: '별의 등급', title: '별의 등급과 밝기', fig: 'ladder', def: '별의 밝기는 등급으로 나타내며, 숫자가 작을수록 밝은 별이에요.', body: ['히파르코스는 맨눈으로 가장 밝은 별을 1등급, 가장 어두운 별을 6등급으로 나누었어요.', '포그슨은 5등급 차이를 밝기 100배 차이로 정했어요. 그래서 한 등급 차이는 약 2.5배예요.', '관측 기술이 발달하면서 1등급보다 밝은 별은 0, −1, −2 …, 6등급보다 어두운 별은 7, 8 … 등급으로 나타내게 되었어요. 그 사이 밝기는 1.5등급처럼 소수점으로 나타내요.'],
     table: { title: '등급 차와 밝기 차', cap: '등급이 1씩 더 차이 날 때마다 밝기 차는 약 2.5배씩 곱해져요.', head: ['등급 차', '1', '2', '3', '4', '5'], rows: [['밝기 차', '약 2.5배', '약 6.3배', '약 16배', '약 40배', '100배']] }, link: 'stars' },
-  { id: 'abs', k: '겉보기·절대 등급', title: '겉보기 등급과 절대 등급', fig: 'absolute', def: '겉보기 등급은 우리 눈에 보이는 밝기, 절대 등급은 별을 10 pc에 두었다고 가정한 밝기예요.', body: ['별이 밝게 보이는 정도는 별까지의 거리와, 별이 내보내는 빛(복사 에너지)의 양에 따라 달라요. 별이 클수록, 표면 온도가 높을수록 빛을 많이 내보내요.', '겉보기 등급은 거리를 고려하지 않아요. 그래서 멀리 있는 별은 실제로 밝아도 어둡게 보여요.', '모든 별을 같은 거리(10 pc ≈ 32.6광년)에 두고 견주면 실제 밝기를 비교할 수 있어요.', '절대 등급이 작을수록 실제로 밝은 별이에요.'], link: 'stars' },
+  { id: 'abs', k: '겉보기·절대 등급', title: '겉보기 등급과 절대 등급', fig: 'absolute', def: '겉보기 등급은 우리 눈에 보이는 밝기, 절대 등급은 별을 10 pc에 두었다고 가정한 밝기예요.', body: ['같은 파장대에서 밝기를 비교해요. 이 모형에서는 별빛이 오는 동안 먼지 등에 흡수되거나 산란되는 효과를 무시해요.', '같은 별도 멀리 있으면 더 어둡게 보여요. 겉보기 등급에는 이 거리 효과가 포함돼요.', '모든 별을 같은 거리(10 pc ≈ 32.6광년)에 두고 견주면 실제 밝기를 비교할 수 있어요.', '절대 등급이 작을수록 실제로 밝은 별이에요.'], link: 'stars' },
   { id: 'ring', k: '거리 비교', title: '등급으로 별까지의 거리 비교하기', fig: 'ring', def: '별을 10 pc로 옮긴다고 생각하고 겉보기 등급과 절대 등급을 비교하면, 별이 10 pc보다 가까운지 먼지 알 수 있어요.', body: ['10 pc보다 가까운 별은 10 pc로 옮기면 더 어둡게 보여요 → 겉보기 등급 < 절대 등급 (예: 태양 −26.7 < 4.8)', '10 pc에 있는 별은 옮겨도 밝기가 그대로예요 → 겉보기 등급 = 절대 등급', '10 pc보다 먼 별은 10 pc로 옮기면 더 밝게 보여요 → 겉보기 등급 > 절대 등급 (예: 데네브 1.3 > −8.7)', '(겉보기 등급 − 절대 등급) 값이 클수록 멀리 있는 별이에요. (1\u00a0pc ≈ 3.26광년)'], link: 'place' },
 ];
 
@@ -8021,12 +8215,12 @@ const KEY = n => `ssv-${LAB_ID}-${n}`;
 const LEARN_KEYS = ['ui', 'bench', 'benchRecs', 'camRecs', 'stars', 'mcq', 'answers', 'revisions', 'locks', 'hints', 'student'];
 const store = {
   get(n, d) { try { const v = sessionStorage.getItem(KEY(n)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
-  set(n, v) { try { sessionStorage.setItem(KEY(n), JSON.stringify(v)); } catch (e) { } },
+  set(n, v) { try { sessionStorage.setItem(KEY(n), JSON.stringify(v)); } catch (e) { this.failed=true; } },
   del(n) { try { sessionStorage.removeItem(KEY(n)); } catch (e) { } },
 };
 
 /* ── 상태 ── */
-const S = Object.assign({ screen: 'bench', starMode: 'explore', curve: { bench: false, cam: false }, camDist: 200 }, store.get('ui', {}));
+const S = Object.assign({ screen: 'bench', starMode: 'explore', curve: { bench: true, cam: false }, camDist: 200 }, store.get('ui', {}));
 const B = Object.assign({ d: 200, lamp: 'A', room: false, beam: true }, store.get('bench', {}));
 const K = Object.assign({ view: 'app', sel: 'sirius', dist: {}, ang: {}, place: null, pair: false, cmp: ['sirius', 'betelgeuse'] }, store.get('stars', {}));
 K.t = K.view === 'abs' ? 1 : 0;
@@ -8091,13 +8285,14 @@ function toggleTheme() { applyTheme(document.documentElement.dataset.theme === '
 /* ── 전체화면 ── */
 function toggleFull() {
   const d = document;
+  const fallback=()=>{document.body.classList.toggle('focusLab');syncFull();}; if(document.body.classList.contains('focusLab'))return fallback();
   if (d.fullscreenElement) { d.exitFullscreen && d.exitFullscreen(); return; }
   const r = d.documentElement;
-  if (!r.requestFullscreen || d.fullscreenEnabled === false) { toast('이 브라우저에서는 전체화면을 지원하지 않습니다. 브라우저의 화면 확대 기능을 써 주세요.', { error: true }); return; }
-  r.requestFullscreen().catch(() => toast('전체화면으로 바꾸지 못했어요. 다시 눌러 보세요.', { error: true }));
+  if (!r.requestFullscreen || d.fullscreenEnabled === false) return fallback();
+  r.requestFullscreen().catch(fallback);
 }
 function syncFull() {
-  const on = !!document.fullscreenElement, b = $('#fullBtn');
+  const on = !!document.fullscreenElement || document.body.classList.contains('focusLab'), b = $('#fullBtn');
   document.body.classList.toggle('fs', on);
   b.innerHTML = icon(on ? 'fsOut' : 'fsIn');
   const l = on ? '전체화면 나가기 (F · Esc)' : '전체화면 (F)';
@@ -8106,11 +8301,11 @@ function syncFull() {
 
 /* ── 내비게이션 ── */
 const SCREENS = [
-  { id: 'bench', label: '빛의 세기 실험', short: '실험', icon: 'navBench', title: '거리에 따른 빛의 세기', goal: '조도 센서를 끌어 광원과의 거리를 바꾸고, 빛의 세기를 기록해요' },
-  { id: 'camera', label: '카메라 조도계', short: '카메라', icon: 'navCam', title: '카메라로 빛의 세기 재기', goal: '실제 광원 앞에서 기기 카메라로 거리에 따른 밝기를 재요' },
-  { id: 'stars', label: '별의 등급과 거리', short: '별', icon: 'navStars', title: '별의 등급과 거리', goal: '' },
-  { id: 'quiz', label: '객관식 문제', short: '문제', icon: 'navQuiz', title: '객관식 문제' },
-  { id: 'inq', label: '탐구 질문', short: '질문', icon: 'navInq', title: '탐구 질문' },
+  { id: 'bench', label: '빛의 세기', short: '빛의 세기', icon: 'navBench', title: '거리와 빛의 세기', goal: '조도 센서를 끌어 광원과의 거리를 바꾸고, 빛의 세기를 기록해요' },
+  { id: 'camera', label: '카메라', short: '카메라', icon: 'navCam', title: '카메라로 밝기 비교하기', goal: '실제 광원 앞에서 기기 카메라로 거리에 따른 밝기를 재요' },
+  { id: 'stars', label: '별의 등급', short: '별의 등급', icon: 'navStars', title: '별의 등급과 거리', goal: '' },
+  { id: 'quiz', label: '객관식', short: '객관식', icon: 'navQuiz', title: '객관식 문제' },
+  { id: 'inq', label: '탐구 질문', short: '탐구 질문', icon: 'navInq', title: '탐구 질문' },
 ];
 const SCREEN_BY = Object.fromEntries(SCREENS.map(s => [s.id, s]));
 function renderRail() {
@@ -8118,19 +8313,20 @@ function renderRail() {
 }
 function go(id, o = {}) {
   if (!SCREEN_BY[id]) id = 'bench';
-  if (S.screen === 'camera' && id !== 'camera') cam.stop();
+  if (S.screen === 'camera') cam.stop(true);
+  if (S.screen==='stars' && cur.scene?.anim) K.t=K.view==='abs'?1:0;
   if (cur.scene && cur.scene.destroy) cur.scene.destroy();
   if (bench3d) { bench3d.hide(); bench3d.host.remove(); }
   if (sky3d) { sky3d.hide(); sky3d.host.remove(); }
   Object.values(minis).forEach(m => m.scene && m.scene.destroy && m.scene.destroy());
   for (const k in minis) delete minis[k];
   S.screen = id; saveUI();
-  renderRail();
+  const refocusRail=document.activeElement?.closest('#rail');renderRail();
   cur = { scene: null };
   ({ bench: buildBench, camera: buildCam, stars: buildStars, quiz: buildQuiz, inq: buildInq })[id](o);
-  $('#main').scrollTop = 0;
+  $('#main').scrollTop = 0; if(innerWidth<=860) window.scrollTo(0,0);
   syncHash();
-  if (o.focus !== false && document.activeElement && document.activeElement.closest && document.activeElement.closest('#rail')) { /* 레일 포커스 유지 */ }
+  if(refocusRail && o.focus!==false)$('#rail [aria-current]').focus({preventScroll:true});
 }
 function isLab() { return ['bench', 'camera', 'stars'].includes(S.screen); }
 function labShell(id, o) {
@@ -8139,7 +8335,7 @@ function labShell(id, o) {
     <header class="lab-head"><h1>${sc.title}</h1><p class="goal" id="goal">${o.goal || sc.goal}</p>${o.headExtra || ''}</header>
     <div class="lab-grid">
       <div class="bench">
-        <div class="bench-head"><div class="bh-tools">${o.tools || ''}</div>
+        <div class="bench-head">${id==='bench'?'<h1>거리와 빛의 세기</h1>':''}<div class="bh-tools">${o.tools || ''}</div>
           <button class="tool save" id="saveBtn" aria-label="실험 결과를 PNG 이미지로 저장 (C)" title="실험 결과를 PNG 이미지로 저장 (C)">${icon('camera')}<span>결과 저장</span></button></div>
         <div class="stage" id="stage"></div>
         <p class="status" id="status" aria-live="polite"></p>
@@ -8159,28 +8355,61 @@ const condName = k => `${LAMPS[k[0]].name}${k[1] === '1' ? ' + 교실 조명' : 
 function buildBench() {
   const chips = [200, 300, 400, 600, 800].map(d => `<button class="chip" data-dist="${d}" aria-pressed="false">${d / 10}<span class="u">cm</span></button>`).join('');
   $('#main').innerHTML = labShell('bench', {
-    tools: `${viewSeg('bench')}<span class="bh-k" id="chipLbl">거리</span><div class="chips" role="group" aria-labelledby="chipLbl">${chips}</div><span class="bh-sep" aria-hidden="true"></span><button class="tool" id="beamTog" aria-pressed="${B.beam}" title="빛 다발(설명 그림) 보기">${icon('beam')}<span>빛 다발</span></button>`,
+    tools: `${viewSeg('bench')}<button class="tool" id="beamTog" aria-pressed="${B.beam}" title="빛 다발(설명 그림) 보기">${icon('beam')}<span>빛 다발</span></button>`,
     panel: `<section class="pg cond">
-        <div class="cond-cell"><span class="pg-k">광원</span>${seg('lampSeg', [['A', '광원 A <small>밝음</small>'], ['B', '광원 B <small>어두움</small>']], B.lamp, '광원 고르기')}</div>
+        <div class="cond-cell"><span class="pg-k">광원</span>${seg('lampSeg', [['A', 'A <small>밝음</small>'], ['B', 'B <small>어두움</small>']], B.lamp, '광원 고르기')}</div>
         <div class="cond-cell"><span class="pg-k">교실 조명</span>${seg('roomSeg', [['0', '끔'], ['1', '켬']], B.room ? 1 : 0, '교실 조명')}</div>
       </section>
       <section class="pg meas">
-        <div class="read"><span class="read-k">센서 값 · <b id="readD" class="num"></b></span><span class="read-big"><b id="readV" class="num"></b><span class="read-u">lx</span></span></div>
+        <div class="read"><span class="read-k">현재 조도 · <b id="readD" class="num"></b></span><span class="read-big"><b id="readV" class="num"></b><span class="read-u">lx</span></span></div>
         <button class="btn primary" id="recBtn">${icon('plus')}기록하기</button>
       </section>
       <section class="pg recs">
-        <div class="pg-row"><h2 class="pg-title">기록표</h2><span class="count" id="recCount"></span></div>
+        <div class="pg-row"><h2 class="pg-title">측정 기록 <span class="count" id="recCount"></span></h2><span class="rec-note">거리 선택 시 복원</span></div>
         <div class="rec-wrap scroll" id="recWrap"></div>
       </section>
       <section class="pg graph-pg">
-        <div class="pg-row"><h2 class="pg-title">그래프</h2><button class="mini-tog" id="curveTog" aria-pressed="${S.curve.bench}">${icon('curve')}예상 곡선</button></div>
+        <div class="pg-row"><h2 class="pg-title">거리별 조도</h2><button class="mini-tog" id="curveTog" aria-pressed="${S.curve.bench}">${icon('curve')}예상 곡선</button></div>
         <div class="graph" id="graph"></div><div class="legend" id="legend"></div>
       </section>`,
     foot: `<button class="btn ghost" id="clearRec">${icon('trash')}기록 지우기</button><button class="btn ghost" id="resetBench">${icon('reset')}처음 조건으로</button>`,
   });
   const sc = new BenchScene($('#stage'), { state: B, strip: true, prefix: 'bm', onChange: why => { syncBench(why); if (why !== 'tween') store.set('bench', B); } });
   cur.scene = sc; sc.build();
-  $('#stage').style.setProperty('--ar', '1400 / 800');
+  const stage=$('#stage'),bench=stage.parentElement;
+  $('.lab-head').remove();
+  const plane=document.createElement('div');plane.className='plane';
+  stage.append(plane);plane.append(sc.svg);sc.host=plane;
+  stage.insertAdjacentHTML('beforeend',`<div class="distance">
+    <div class="step-distance"><label for="benchRange">거리 <strong class="num" id="distVal"></strong></label>
+    <button class="nudge" data-delta="-1" aria-label="거리 1 cm 줄이기">${icon('minus')}</button>
+    <input type="range" id="benchRange" min="10" max="100" step="1" aria-label="광원과 센서 사이 거리(cm)">
+    <button class="nudge" data-delta="1" aria-label="거리 1 cm 늘리기">${icon('plus')}</button></div>
+    <div class="chips" role="group" aria-label="센서 거리 바로 선택(cm)">${chips}</div></div>
+    <div class="read-slot"></div>
+    <div class="compare">
+      <div class="boards">
+       <div class="sample"><div id="refPaper"></div><span>기준 <b>20 cm</b></span></div>
+       <span class="go-arrow" aria-hidden="true">→</span>
+       <div class="sample"><div id="nowPaper"></div><span>현재 <b id="nowCaption"></b></span></div>
+      </div>
+      <div class="reason"><h2>종이판에 퍼진 빛 <small>광원만 비교</small></h2>
+      <div class="comp-data"><div>비추는 넓이<b class="num" id="arValue"></b></div><div>중심 조도<b class="num" id="ratioValue"></b></div></div></div>
+    </div>`);
+  $('.reason').append($('#status'));
+  const panel=$('.lab-bench .panel'), scroll=$('#panelScroll');
+  const pin=document.createElement('div');pin.className='pinned';panel.prepend(pin);
+  pin.append($('.meas'),$('.cond'));
+  scroll.prepend($('.graph-pg'));
+  const reset=$('#resetBench'),clear=$('#clearRec');
+  reset.setAttribute('aria-label','처음 조건으로');reset.title='처음 조건으로';reset.innerHTML=icon('reset')+'<span>초기화</span>';
+  clear.title='빛의 세기 기록 지우기';clear.setAttribute('aria-label',clear.title);clear.innerHTML=icon('trash')+'<span>지우기</span>';
+  $('.lab-bench .recs .pg-row').append(clear);$('.lab-bench .panel-foot').remove();
+  const placeRead=()=>{const anchor=innerWidth<=600?$('.lab-bench .recs .pg-row'):$('.lab-bench .bench-head');if(anchor && reset.parentNode!==anchor){if(innerWidth<=600)anchor.append(reset);else anchor.insertBefore(reset,$('#saveBtn'));}const m=$('.lab-bench .meas'),target=innerWidth<=860?$('.read-slot'):$('.pinned');if(m&&target&&m.parentNode!==target)target.prepend(m);};
+  placeRead(); sc.placeRead=placeRead;
+  const fill=(el)=>{el.innerHTML=`<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="1" y="1" width="118" height="118" rx="9" fill="var(--gridbase)" stroke="var(--gridline)"/><path d="${Array.from({length:5},(_,i)=>`M${(i+1)*20} 1v118M1 ${(i+1)*20}h118`).join('')}" stroke="var(--gridline)" fill="none"/><rect class="light-square" fill="#ffcf70" stroke="#ffda85" stroke-width="1.5"/><path class="divisions" stroke="#624213" stroke-width="1.2"/></svg>`;};
+  fill($('#refPaper'));fill($('#nowPaper'));
+
   $('.bh-tools').classList.toggle('has-vm', CAN3D);
   fitBenchTools();
   applyBenchView();
@@ -8188,14 +8417,11 @@ function buildBench() {
 }
 /* 보기 방식 단추가 더해져 도구줄이 한 줄에 안 들어가면 두 줄 묶음(.vm-rows)으로 바꾼다. 다시 넓어지면 한 줄로 */
 function fitBenchTools() {
-  const t = $('.lab-bench .bh-tools'); if (!t || !t.classList.contains('has-vm')) return;
-  t.classList.remove('vm-rows'); t.parentNode.classList.remove('two');
-  const kids = [...t.children].filter(e => e.offsetWidth);
-  if (kids.length > 1 && kids[kids.length - 1].offsetTop > kids[0].offsetTop + 10) { t.classList.add('vm-rows'); t.parentNode.classList.add('two'); }
+  if(cur.scene?.placeRead)cur.scene.placeRead();
 }
 /* 보기 방식 적용: 3D면 무대 위쪽에 3D 장면(Bench3D), 아래에 평면 그림의 ‘종이판’ 띠만. 상태 B·기록·그래프는 두 보기가 같은 것을 쓴다 */
 function applyBenchView() {
-  const stage = $('#stage'), sc = cur.scene; if (!stage || S.screen !== 'bench' || !sc) return;
+  const stage = $('.lab-bench .plane'), sc = cur.scene; if (!stage || S.screen !== 'bench' || !sc) return;
   let on = viewMode('bench') === '3d';
   if (on) {
     try {
@@ -8223,35 +8449,47 @@ function syncBench(why) {
   $$('.chips .chip').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.dist === B.d)));
   syncSeg('lampSeg', B.lamp); syncSeg('roomSeg', B.room ? 1 : 0);
   const bt = $('#beamTog'); if (bt) bt.setAttribute('aria-pressed', String(B.beam));
-  const base = benchBase(B.lamp, B.room), r = read / base, n2 = beamCells(B.d);
-  let msg;
-  if (Math.abs(B.d - D_REF) < 1) msg = `<b>${cm} cm · ${fmtNum(read)} lx</b> — 기준 거리예요. 빛 다발이 센서 면 1칸에 딱 맞아요. 센서를 오른쪽으로 끌어 보세요.`;
-  else msg = `<b>${cm} cm · ${fmtNum(read)} lx</b> — 20 cm일 때(${fmtNum(base)} lx)의 <b>${fmtTimes(r)}</b>예요. <span class="sub">같은 빛이 ${fmtCells(n2)}에 퍼졌어요.</span>`;
-  if (B.room) msg += ` <span class="warn-t">교실 조명 빛 ${ROOM_LUX} lx가 더해져 있어요.</span>`;
-  setHTML('#status', msg);
+  const n2=beamCells(B.d), r=1/n2, range=$('#benchRange');
+  range.value=cm;range.style.setProperty('--pct',((cm-10)/90*100)+'%');
+  range.setAttribute('aria-valuetext',cm+' cm');
+  setText('#distVal',cm+' cm');setText('#nowCaption',cm+' cm');
+  setText('#arValue',fmtCells(n2));setText('#ratioValue',fmtTimes(r));
+  for(const [sel,mm] of [['#refPaper',D_REF],['#nowPaper',B.d]]){
+    const el=$(sel),rect=$('.light-square',el),len=20*mm/D_REF, start=60-len/2;
+    for(const [k,v] of Object.entries({x:start,y:start,width:len,height:len,'fill-opacity':Math.max(.15,srgbEnc(lampLux(mm,B.lamp)/1000))}))rect.setAttribute(k,v);
+    let mesh='';
+    for(let j=start%20;j<119;j+=20)if(j>2)mesh+='M'+j+' 2V118M2 '+j+'H118';
+    $('path',el).setAttribute('d',mesh);
+    let path='';for(let j=20;j<len;j+=20)path+='M'+(start+j)+' '+start+'v'+len+'M'+start+' '+(start+j)+'h'+len;
+    $('.divisions',el).setAttribute('d',path);
+  }
+  setHTML('#status',B.room?`<span class="warn-t">센서에는 교실 조도 300 lx가 더해져요.</span>`:B.d===200?'센서를 오른쪽으로 끌어 40 cm에 놓아 보세요.':`거리 <b>${fmtTimes(B.d/D_REF)}</b>에서 광원에 의한 조도는 기준의 <b>${fmtTimes(r)}</b>예요.`);
+  if(why==='dragend'||why==='key')announce(cm+' cm, 조도 '+read+' lx');
   renderBenchGraph();
   if (bench3d && bench3d.shown) bench3d.sync();
 }
+function benchRatio(r){return fmtTimes(luxAt(r.d,r.lamp,r.room)/luxAt(D_REF,r.lamp,r.room));}
+function recTime(r){return r.time?new Date(r.time).toLocaleTimeString('ko-KR',{hour12:false}):'';}
 function renderBenchRecs() {
   const wrap = $('#recWrap'); if (!wrap) return;
-  const conds = [...new Set(benchRecs.map(condKey))];
+  
   const rows = benchRecs.slice().sort((a, b) => COND_ORDER.indexOf(condKey(a)) - COND_ORDER.indexOf(condKey(b)) || a.d - b.d);
-  setText('#recCount', `${benchRecs.length}개`);
-  if (!rows.length) { wrap.innerHTML = `<p class="empty">센서를 옮긴 뒤 <b>기록하기</b>를 누르면 여기에 쌓여요. 20 cm부터 기록하면 ‘20 cm와 비교’가 보여요.</p>`; renderBenchGraph(); return; }
-  wrap.innerHTML = `<table class="rec"><thead><tr><th scope="col">거리</th><th scope="col" class="num">빛의 세기</th><th scope="col" class="num">20 cm와 비교</th>${conds.length > 1 ? '<th scope="col">조건</th>' : ''}<th scope="col" class="x"><span class="sr-only">지우기</span></th></tr></thead><tbody>${rows.map(r => {
+  $('#clearRec').disabled=!benchRecs.length; setText('#recCount', `${benchRecs.length}개`);
+  if (!rows.length) { wrap.innerHTML = `<p class="empty"><b>20 cm</b>에서 먼저 기록해 보세요.<br>거리를 바꿔 기록하면 조도를 비교할 수 있어요.</p>`; renderBenchGraph(); return; }
+  wrap.innerHTML = `<table class="rec"><thead><tr><th scope="col">거리</th><th scope="col" class="num">조도</th><th scope="col" class="num">20 cm 대비</th><th scope="col">광원</th><th scope="col" class="x"><span class="sr-only">지우기</span></th></tr></thead><tbody>${rows.map(r => {
     const base = benchRecs.find(x => condKey(x) === condKey(r) && x.d === D_REF);
-    const cmp = base ? (r.d === D_REF ? '기준' : fmtTimes(r.v / base.v)) : '—';
+    const cmp = base ? (r.d === D_REF ? '기준' : benchRatio(r)) : '—';
     const k = condKey(r), si = COND_ORDER.indexOf(k) + 1;
-    return `<tr class="${r.id === freshId ? 'fresh' : ''}"><td class="num">${f1(r.d / 10)} cm</td><td class="num"><b>${fmtNum(r.v)}</b> lx</td><td class="num">${cmp}</td>${conds.length > 1 ? `<td><span class="ctag"><i class="mk s${si}"></i>${condName(k)}</span></td>` : ''}<td class="x"><button class="xbtn" data-del="${r.id}" aria-label="${f1(r.d / 10)} cm 기록 지우기">${icon('x')}</button></td></tr>`;
+    return `<tr class="${r.id === freshId ? 'fresh' : ''}"><td class="num"><button class="recall" data-recall="${r.id}" title="${condName(k)} · ${recTime(r)}" aria-label="${condName(k)} ${r.d/10} cm 조건 복원 ${recTime(r)}">${r.d/10} cm</button></td><td class="num"><b>${fmtNum(r.v)}</b> lx</td><td class="num">${cmp}</td><td><span class="ctag" title="${condName(k)}"><i class="mk s${si}"></i>${k[0]}${r.room?'+조명':''}</span></td><td class="x"><button class="xbtn" data-del="${r.id}" aria-label="${f1(r.d / 10)} cm 기록 지우기">${icon('x')}</button></td></tr>`;
   }).join('')}</tbody></table>`;
-  const f = wrap.querySelector('tr.fresh'); if (f) f.scrollIntoView({ block: 'nearest' });
+  const f = wrap.querySelector('tr.fresh'); if(f && wrap.clientHeight<wrap.scrollHeight)wrap.scrollTop+=f.getBoundingClientRect().bottom-wrap.getBoundingClientRect().bottom;
   renderBenchGraph();
 }
 function recordBench() {
   const v = sensorRead(B.d, B.lamp, B.room);
   const same = benchRecs.find(r => r.d === B.d && r.lamp === B.lamp && !!r.room === !!B.room);
   if (same) { freshId = same.id; announce(`${f1(B.d / 10)} cm는 이미 기록했어요.`); toast(`${f1(B.d / 10)} cm는 이미 기록했어요. 다른 거리로 옮겨 보세요.`); }
-  else { const r = { id: Date.now().toString(36), d: B.d, lamp: B.lamp, room: B.room, v }; benchRecs.push(r); freshId = r.id; store.set('benchRecs', benchRecs); announce(`${f1(B.d / 10)} cm, ${v} lx를 기록했어요.`); }
+  else { const r = { id: Date.now().toString(36), d: B.d, lamp: B.lamp, room: B.room, beam:B.beam, time:Date.now(), v }; benchRecs.push(r); freshId = r.id; store.set('benchRecs', benchRecs); announce(`${f1(B.d / 10)} cm, ${v} lx를 기록했어요.`); }
   renderBenchRecs();
   setTimeout(() => { freshId = null; $$('#recWrap tr.fresh').forEach(t => t.classList.remove('fresh')); }, 1600);
 }
@@ -8267,18 +8505,18 @@ function mark(kind, x, y, r = 5, cls = '') {
 function graphSVG(series, o) {
   const W = 440, H = 214, L = 52, R = 12, T = 24, Bm = 40;
   const all = series.flatMap(s => s.pts.map(p => p[1])).concat(o.now ? [o.now[1]] : [], o.floor ? [o.floor] : []);
-  const yMax = niceMax(Math.max(1, ...all) * 1.05), xMax = 100;
+  const yMax = niceMax(Math.max(1, ...all) * 1.05), xMax = Math.max(100, ...series.flatMap(s=>s.pts.map(p=>Math.ceil(p[0]/50)*50)));
   const X = v => L + v / xMax * (W - L - R), Y = v => T + (1 - v / yMax) * (H - T - Bm);
   let s = `<svg class="g-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${o.label}">`;
   for (let i = 0; i <= 4; i++) { const v = yMax * i / 4; s += `<line class="g-grid" x1="${L}" x2="${W - R}" y1="${f1(Y(v))}" y2="${f1(Y(v))}"/><text class="g-yt" x="${L - 7}" y="${f1(Y(v) + 4)}">${v >= 100 ? fmtNum(Math.round(v)) : +v.toFixed(1)}</text>`; }
-  for (let v = 0; v <= xMax; v += 20) s += `<text class="g-xt" x="${f1(X(v))}" y="${H - Bm + 17}">${v}</text>`;
+  for (let v = 0; v <= xMax; v += xMax/5) s += `<text class="g-xt" x="${f1(X(v))}" y="${H - Bm + 17}">${v}</text>`;
   s += `<line class="g-axis" x1="${L}" y1="${T}" x2="${L}" y2="${H - Bm}"/><line class="g-axis" x1="${L}" y1="${H - Bm}" x2="${W - R}" y2="${H - Bm}"/>`;
   s += `<text class="g-lab" x="${(L + W - R) / 2}" y="${H - 5}">광원으로부터의 거리 (cm)</text><text class="g-lab start" x="4" y="11">${o.yLabel}</text>`;
   if (o.now) s += `<line class="g-now" x1="${f1(X(o.now[0]))}" x2="${f1(X(o.now[0]))}" y1="${T}" y2="${H - Bm}"/>`;
   for (const sr of series) {
-    if (o.curve && sr.base) {
+    if (o.curve && sr.base && sr.base[1]>0) {
       const [bd, bv] = sr.base; let d = '';
-      for (let x = 10; x <= 100; x += 1) { const y = bv * (bd / x) * (bd / x); if (y > yMax * 1.02) continue; d += (d ? 'L' : 'M') + f1(X(x)) + ' ' + f1(Y(y)); }
+      for (let x = sr.lamp?10:5; x <= xMax; x += 1) { const y = sr.lamp ? luxAt(x*10,sr.lamp,sr.room) : bv * (bd / x) * (bd / x); if (y > yMax) continue; d += (d ? 'L' : 'M') + f1(X(x)) + ' ' + f1(Y(y)); }
       if (d) s += `<path class="g-curve ${sr.cls}" d="${d}"/>`;
     }
     s += sr.pts.map(p => mark(sr.kind, X(p[0]), Y(p[1]), 5, `g-pt ${sr.cls}`)).join('');
@@ -8291,11 +8529,11 @@ function renderBenchGraph() {
   const series = COND_ORDER.map((k, i) => {
     const pts = benchRecs.filter(r => condKey(r) === k).map(r => [r.d / 10, r.v]).sort((a, b) => a[0] - b[0]);
     const base = benchRecs.find(r => condKey(r) === k && r.d === D_REF);
-    return { key: k, cls: 's' + (i + 1), kind: MARKS[i + 1], name: condName(k), pts, base: base ? [20, base.v] : null };
-  }).filter(s => s.pts.length);
-  g.innerHTML = graphSVG(series, { curve: S.curve.bench, yLabel: '빛의 세기 (lx)', now: [B.d / 10, sensorRead(B.d, B.lamp, B.room)], floor: sensorRead(D_REF, 'A', B.room), label: '거리에 따른 빛의 세기 기록 그래프' });
+    return { key: k, cls: 's' + (i + 1), kind: MARKS[i + 1], name: condName(k), pts, lamp:k[0], room:k[1]==='1', base:[20,luxAt(200,k[0],k[1]==='1')] };
+  }).filter(s => s.pts.length || (S.curve.bench && s.key===condKey(B)));
+  g.innerHTML = graphSVG(series, { curve: S.curve.bench, yLabel: '조도 (lx)', now: [B.d / 10, sensorRead(B.d, B.lamp, B.room)], floor: benchBase(B.lamp, B.room), label: '거리에 따른 빛의 세기 기록 그래프' });
   const lg = series.map(s => `<span class="lg"><svg viewBox="-7 -7 14 14" aria-hidden="true">${mark(s.kind, 0, 0, 5, `g-pt ${s.cls}`)}</svg>${s.name}</span>`).join('');
-  setHTML('#legend', (lg || '<span class="lg muted">기록하면 점이 찍혀요</span>') + `<span class="lg"><svg viewBox="-7 -7 14 14" aria-hidden="true"><circle class="g-now-pt" r="5"/></svg>지금 센서</span>` + (S.curve.bench ? `<span class="lg"><svg viewBox="0 -4 18 8" aria-hidden="true"><path class="g-curve s1" d="M0 0H18"/></svg>20 cm 값에서 그린 예상 곡선</span>` : ''));
+  setHTML('#legend', (lg || '<span class="lg muted">기록하면 점이 찍혀요</span>') + `<span class="lg"><svg viewBox="-7 -7 14 14" aria-hidden="true"><circle class="g-now-pt" r="5"/></svg>지금 센서</span>` + (S.curve.bench ? `<span class="lg"><svg viewBox="0 -4 18 8" aria-hidden="true"><path class="g-curve" style="stroke:var(--text-2)" d="M0 0H18"/></svg>예상 곡선</span>` : ''));
 }
 
 /* ═════════════ ② 카메라 조도계 ═════════════ */
@@ -8330,7 +8568,7 @@ function buildCam() {
     <div class="cam-off" id="camOff"></div>`;
   $('#stage').style.setProperty('--ar', '4 / 3');
   cam.video = $('#camVideo');
-  $('#camVideo').addEventListener('loadedmetadata', () => { const v = $('#camVideo'); $('#camOver').setAttribute('viewBox', `0 0 ${v.videoWidth || 640} ${v.videoHeight || 480}`); drawCamOver(); });
+  $('#camVideo').addEventListener('loadedmetadata', () => { const v = $('#camVideo');if(!v)return; $('#camOver').setAttribute('viewBox', `0 0 ${v.videoWidth || 640} ${v.videoHeight || 480}`); drawCamOver(); });
   camState(); renderCamRecs();
 }
 function camSetupSVG() {
@@ -8346,8 +8584,8 @@ function camSetupSVG() {
 function camState() {
   if (S.screen !== 'camera' || !$('#camOff')) return;
   const off = $('#camOff'), btn = $('#camBtn'), on = cam.on;
-  btn.innerHTML = cam.busy ? `${icon('power')}<span>켜는 중…</span>` : on ? `${icon('power')}<span>카메라 끄기</span>` : `${icon('power')}<span>${cam.src === 'als' ? '조도 센서 켜기' : '카메라 켜기'}</span>`;
-  btn.classList.remove('primary'); btn.hidden = !on && !cam.busy && cam.src === 'cam'; btn.setAttribute('aria-busy', String(!!cam.busy));
+  btn.innerHTML = cam.busy ? `${icon('power')}<span>켜는 중…</span>` : on ? `${icon('power')}<span>${cam.src==='als'?'센서 끄기':'카메라 끄기'}</span>` : `${icon('power')}<span>${cam.src === 'als' ? '조도 센서 켜기' : '카메라 켜기'}</span>`;
+  btn.disabled=cam.busy;btn.classList.remove('primary'); btn.hidden = !on && !cam.busy && cam.src === 'cam'; btn.setAttribute('aria-busy', String(!!cam.busy));
   $('#camFlip').disabled = cam.src !== 'cam' || cam.busy;
   const lk = $('#camLock');
   lk.disabled = !on || cam.src !== 'cam' || !cam.canLock();
@@ -8367,7 +8605,7 @@ function camState() {
     off.innerHTML = on && cam.src === 'als' ? `<div class="cam-card"><p class="cam-h">기기 조도 센서로 재는 중</p><p class="cam-p">기기의 화면 쪽(보통 앞 카메라 옆)에 있는 조도 센서가 광원을 향하게 두세요. 값은 lx예요.</p></div>`
       : `<div class="cam-card">${camSetupSVG()}<ol class="cam-steps"><li>교실을 어둡게 하고, 광원과 기기 카메라를 <b>같은 높이로 마주 보게</b> 두어요.</li><li>렌즈를 <b>얇은 흰 종이(휴지 한 겹)</b>로 덮으면 빛을 고르게 받아요.</li><li>20 cm에서 <b>노출 고정</b>을 누른 뒤, 거리를 바꾸며 기록해요.</li></ol>
         ${err}<button class="btn primary" id="camStart2" ${cam.busy ? 'disabled' : ''}>${icon('power')}${cam.busy ? '켜는 중…' : '카메라 켜기'}</button>
-        <p class="cam-note">${icon('eye')}광원을 직접 오래 바라보지 않아요. 영상은 이 기기 안에서만 쓰이고 저장·전송되지 않아요.</p></div>`;
+        <p class="cam-note">${icon('eye')}눈부신 광원은 피하세요. 영상은 기기에서만 처리해요. 결과 저장 시 카메라 화면도 PNG에 포함돼요.</p></div>`;
   }
   camUpdate();
 }
@@ -8390,6 +8628,7 @@ function camUpdate() {
   drawCamOver();
   let msg;
   if (!on) msg = cam.err ? `<span class="warn-t">${CAM_ERR[cam.err] || CAM_ERR.other}</span>` : '카메라를 켜면 가운데 원 안의 밝기를 1초 동안 평균해서 보여 줘요. 기록은 거리마다 한 번씩!';
+  else if(v==null)msg='측정값을 기다리고 있어요.';
   else if (cam.src === 'als') msg = `<b>${cam.shown(v)} lx</b> — 기기 조도 센서 값이에요. 거리를 바꿔 가며 기록해 보세요.`;
   else if (cam.sat > 0.05) msg = `<span class="warn-t">화면이 하얗게 넘쳐요(포화). 거리를 늘리거나 노출을 낮춰 주세요.</span>`;
   else if (cam.dark) msg = '너무 어두워요. 광원을 켜고 카메라가 광원을 향하게 해 주세요.';
@@ -8399,15 +8638,17 @@ function camUpdate() {
   setHTML('#status', msg);
 }
 function camDistSet(mm) {
-  S.camDist = clamp(Math.round(mm / 10) * 10, 50, 3000); saveUI();
+  const d=clamp(Math.round(mm/10)*10,50,3000);
+  if(d!==S.camDist && cam.on){cam.buf=[];cam.steady=false;cam.val=null;camUpdate();}
+  S.camDist=d;saveUI();
   const i = $('#dInput'); if (i && document.activeElement !== i) i.value = S.camDist / 10;
   $$('[data-cdist]').forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.cdist === S.camDist)));
 }
 function recordCam() {
-  if (!cam.on || cam.val == null) return;
+  if (!cam.on || cam.val == null || !Number.isFinite(cam.val) || !$('#dInput').value || !$('#dInput').validity.valid) return;
   const d = S.camDist, same = camRecs.find(r => r.d === d && r.src === cam.src);
-  const rec = { id: Date.now().toString(36), d, v: +cam.val.toFixed(cam.src === 'als' ? 0 : 3), src: cam.src, locked: !!cam.locked, sat: cam.sat > 0.05 };
-  if (same) Object.assign(same, rec, { id: same.id }); else camRecs.push(rec);
+  const rec = { id: Date.now().toString(36), d, time:Date.now(),facing:cam.facing, v:cam.val, src: cam.src, locked: !!cam.locked, sat: cam.sat > 0.05 };
+  if(same&&!confirm(d/10+' cm에서 이전에 측정한 값을 새 값으로 바꿀까요?'))return; if (same) Object.assign(same, rec, { id: same.id }); else camRecs.push(rec);
   freshId = same ? same.id : rec.id;
   store.set('camRecs', camRecs); renderCamRecs();
   announce(`${d / 10} cm에서 ${cam.shown(rec.v)} ${cam.unit()}를 기록했어요.`);
@@ -8416,7 +8657,7 @@ function recordCam() {
   setTimeout(() => { freshId = null; $$('#camWrap tr.fresh').forEach(t => t.classList.remove('fresh')); }, 1600);
   // 다음 거리로
   const next = [200, 300, 400, 600, 800].find(x => x > d && !camRecs.some(r => r.d === x && r.src === cam.src));
-  if (next) camDistSet(next);
+  if(next&&!rec.sat&&!same)toast('기록했어요. 기기를 '+next/10+' cm로 옮긴 뒤 거리를 선택하세요.');
 }
 function camBase(src) { return camRecs.find(r => r.src === src && r.d === D_REF) || camRecs.filter(r => r.src === src).sort((a, b) => a.d - b.d)[0]; }
 function fmtCamV(r) { return r.src === 'als' ? fmtNum(Math.round(r.v)) : cam.shown(r.v); }
@@ -8427,38 +8668,38 @@ function renderCamRecs() {
   if (!rows.length) wrap.innerHTML = `<p class="empty">카메라를 켜고 거리를 맞춘 뒤 <b>기록하기</b>를 누르세요. 20 cm 기록이 기준이 돼요.</p>`;
   else wrap.innerHTML = `<table class="rec"><thead><tr><th scope="col">거리</th><th scope="col" class="num">밝기</th><th scope="col" class="num">기준과 비교</th><th scope="col" class="num">규칙 예상</th><th scope="col" class="x"><span class="sr-only">지우기</span></th></tr></thead><tbody>${rows.map(r => {
     const b = camBase(r.src), same = b && b.id === r.id;
-    const cmp = b ? (same ? '기준' : fmtTimes(r.v / b.v)) : '—', rule = b && !same ? fmtTimes(Math.pow(b.d / r.d, 2)) : '—';
+    const cmp = b ? (same ? '기준' : b.v>0?fmtTimes(r.v / b.v):'비교 불가') : '—', rule = b && !same ? fmtTimes(Math.pow(b.d / r.d, 2)) : '—';
     return `<tr class="${r.id === freshId ? 'fresh' : ''}"><td class="num">${f1(r.d / 10)} cm</td><td class="num"><b>${fmtCamV(r)}</b>${r.src === 'als' ? ' lx' : ''}${r.sat ? ' <span class="flag" title="포화">!</span>' : ''}${!r.locked && r.src === 'cam' ? ' <span class="flag soft" title="자동 노출 상태에서 잰 값">A</span>' : ''}</td><td class="num">${cmp}</td><td class="num muted">${rule}</td><td class="x"><button class="xbtn" data-cdel="${r.id}" aria-label="${f1(r.d / 10)} cm 기록 지우기">${icon('x')}</button></td></tr>`;
   }).join('')}</tbody></table>`;
-  const f = wrap.querySelector('tr.fresh'); if (f) f.scrollIntoView({ block: 'nearest' });
+  const f = wrap.querySelector('tr.fresh'); if(f && wrap.clientHeight<wrap.scrollHeight)wrap.scrollTop+=f.getBoundingClientRect().bottom-wrap.getBoundingClientRect().bottom;
   renderCamGraph();
 }
 function renderCamGraph() {
   const g = $('#camGraph'); if (!g) return;
   const series = ['cam', 'als'].map((src, i) => {
-    const rs = camRecs.filter(r => r.src === src && r.d <= 1000);
+    const rs = camRecs.filter(r => r.src === src);
     if (!rs.length) return null;
     const b = camBase(src);
     return { key: src, cls: 's' + (i + 1), kind: MARKS[i + 1], name: src === 'als' ? '기기 조도 센서 (lx)' : '카메라 (상대 밝기)', pts: rs.map(r => [r.d / 10, r.v]).sort((a, b2) => a[0] - b2[0]), base: b ? [b.d / 10, b.v] : null };
   }).filter(Boolean);
-  const show = series.length === 2 ? [series[0]] : series;   // 단위가 다른 두 계열은 한 그래프에 겹치지 않는다
-  g.innerHTML = graphSVG(show, { curve: S.curve.cam, yLabel: show[0] && show[0].key === 'als' ? '빛의 세기 (lx)' : '상대 밝기', label: '카메라로 잰 거리에 따른 밝기 그래프' });
-  setHTML('#camLegend', show.map(s => `<span class="lg"><svg viewBox="-7 -7 14 14" aria-hidden="true">${mark(s.kind, 0, 0, 5, `g-pt ${s.cls}`)}</svg>${s.name}</span>`).join('') + (S.curve.cam && show.length ? `<span class="lg"><svg viewBox="0 -4 18 8" aria-hidden="true"><path class="g-curve s1" d="M0 0H18"/></svg>기준 값에서 그린 예상 곡선</span>` : '') || '<span class="lg muted">기록하면 점이 찍혀요</span>');
+  const show = series.filter(s=>s.key===cam.src);   // 단위가 다른 두 계열은 한 그래프에 겹치지 않는다
+  g.innerHTML = graphSVG(show, { curve: S.curve.cam, yLabel: cam.src === 'als' ? '조도 (lx)' : '상대 밝기', label: '카메라로 잰 거리에 따른 밝기 그래프' });
+  setHTML('#camLegend', show.map(s => `<span class="lg"><svg viewBox="-7 -7 14 14" aria-hidden="true">${mark(s.kind, 0, 0, 5, `g-pt ${s.cls}`)}</svg>${s.name}</span>`).join('') + (S.curve.cam && show.length && show[0].base?.[1]>0 ? `<span class="lg"><svg viewBox="0 -4 18 8" aria-hidden="true"><path class="g-curve s1" d="M0 0H18"/></svg>기준 값에서 그린 예상 곡선</span>` : '') || '<span class="lg muted">기록하면 점이 찍혀요</span>');
 }
 
 /* ═════════════ ③ 별의 등급과 거리 ═════════════ */
 function buildStars() {
   const place = S.starMode === 'place';
-  const goal = place ? '겉보기 등급과 절대 등급을 보고 별 (가)~(다)를 10 pc 고리의 안·위·밖에 놓아요' : '별을 골라 끌어서 거리를 바꾸거나 모두 10 pc에 두고, 겉보기·절대 등급을 비교해요';
-  const tools = place ? `<button class="tool" id="newSet">${icon('reset')}<span>다른 별로</span></button>`
-    : `${viewSeg('stars')}${seg('viewSeg', [['app', '지구에서 본 밝기'], ['abs', '모두 10 pc에 두기']], K.view, '보기')}<button class="tool ghost" id="homeAll">${icon('reset')}<span>제자리로</span></button>`;
+  const goal = place ? '겉보기 등급과 절대 등급을 보고 별 (가)~(다)를 10 pc 고리의 안·위·밖에 놓아요' : '별을 끌어 거리를 바꿔 보세요. 거리는 등급으로 추정한 값이에요.';
+  const tools = place ? `<button class="tool" id="newSet" aria-label="다른 별로">${icon('reset')}<span>다른 별로</span></button>`
+    : `${viewSeg('stars')}${seg('viewSeg', [['app', '지구에서 본 밝기'], ['abs', '모두 10 pc에 두기']], K.view, '보기')}<button class="tool ghost" id="homeAll" aria-label="모든 별 제자리로">${icon('reset')}<span>제자리로</span></button>`;
   const panel = place ? `<section class="pg"><h2 class="pg-title">별 (가)~(다)</h2><p class="help">카드를 지도로 끌거나, 아래에서 놓을 곳을 고르세요.</p><div id="placeTable"></div></section>
       <section class="pg"><button class="btn primary wide" id="checkBtn">${icon('check')}확인하기</button><p class="place-msg" id="placeMsg" aria-live="polite"></p></section>`
-    : `<section class="pg sel-pg" id="selInfo"></section>
+    : `<section class="pg sel-pg"><div id="selInfo"></div><label class="starPick">별 선택<select id="starPicker">${STARS.map(x=>`<option value="${x.id}">${x.name}</option>`).join('')}</select></label></section>
       <section class="pg"><div class="pg-row"><h2 class="pg-title">거리 바꿔 보기 <span class="pill">생각 실험</span></h2><button class="linkbtn" id="homeOne">${icon('reset')}이 별만 제자리로</button></div>
         <div class="rng-row"><input type="range" id="distRng" min="0" max="1000" step="1" aria-label="선택한 별의 거리(파섹)"><output id="distOut" class="num"></output></div>
         <p class="help" id="distHelp">같은 별을 더 가깝게 두면 더 밝게 보여요(겉보기 등급이 작아져요).</p></section>
-      <section class="pg"><div class="pg-row tight"><h2 class="pg-title">두 별 밝기 비교</h2><button class="mini-tog" id="pairTog" aria-pressed="${!!K.pair}" title="별 지도에 고른 두 별만 남기기">${icon('pair')}지도에 두 별만</button></div><div class="cmp-row"><select id="cmpA" aria-label="첫째 별">${STARS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select><span>와</span><select id="cmpB" aria-label="둘째 별">${STARS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div><div class="cmp-out" id="cmpOut"></div></section>
+      <section class="pg"><div class="pg-row tight"><h2 class="pg-title">두 별 밝기 비교</h2><button class="mini-tog" id="pairTog" aria-pressed="${!!K.pair}" title="별 지도에 고른 두 별만 남기기">${icon('pair')}두 별만 보기</button></div><div class="cmp-row"><select id="cmpA" aria-label="첫째 별">${STARS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select><span>와</span><select id="cmpB" aria-label="둘째 별">${STARS.map(s => `<option value="${s.id}">${s.name}</option>`).join('')}</select></div><div class="cmp-out" id="cmpOut"></div></section>
       <section class="pg"><h2 class="pg-title" id="rankTitle">밝기 순서</h2><ol class="rank" id="rankList"></ol></section>`;
   $('#main').innerHTML = labShell('stars', {
     goal, tools, panel,
@@ -8507,20 +8748,21 @@ function syncStars(why) {
   const sc = cur.scene; if (!sc || S.screen !== 'stars') return;
   if (S.starMode === 'place') return syncPlace(why);
   syncSeg('viewSeg', K.view);
-  const st = STAR_BY[K.sel], d = sc.dDisp(st), m = sc.mDisp(st), abs = K.t > 0.5;
+  const st = STAR_BY[K.sel], d = sc.dDisp(st), m = sc.mDisp(st), abs = K.t>=1;
+  $('#starPicker').value=st.id;
   const z = zoneOf(abs ? st.M : m, st.M);
   // 모두 10 pc에 두었을 때: 옮기기 전(지구에서 본 밝기 보기의 거리)보다 어두워졌는지 밝아졌는지로 그 별의 거리를 말한다
   const z0 = zoneOf(sc.s.dist[st.id] != null ? magAt(st.M, sc.dCur(st)) : st.m, st.M);
   const ABS_TXT = { in: '10 pc로 옮기니 더 어두워졌어요 → 10 pc보다 가까이 있던 별', ring: '10 pc에 있던 별이라 밝기가 그대로예요 → 겉보기 등급 = 절대 등급', out: '10 pc로 옮기니 더 밝아졌어요 → 10 pc보다 멀리 있던 별' };
   setHTML('#selInfo', `<div class="sel-head"><span class="sdot sp-${st.sp}"></span><h2 class="sel-name">${st.name}</h2><span class="sel-alias">${st.alias} · ${SP_NAME[st.sp]}</span></div>
-    <dl class="sel-dl"><div><dt>지금 보이는 등급</dt><dd class="num">${fmtMag(m)}</dd></div><div><dt>절대 등급</dt><dd class="num">${fmtMag(st.M)}</dd></div><div><dt>거리</dt><dd class="num">${fmtPc(d)} <small>${fmtLy(d)}</small></dd></div></dl>
-    <p class="zone zone-${abs ? z0 : z}">${abs ? ABS_TXT[z0] : `겉보기 ${fmtMag(m)} ${m < st.M - 0.05 ? '&lt;' : m > st.M + 0.05 ? '&gt;' : '='} 절대 ${fmtMag(st.M)} → ${ZONE_TXT[z]}`}${m > EYE_LIMIT && !abs ? ' · 6등급보다 어두워 맨눈으로 안 보여요' : ''}</p>`);
+    <dl class="sel-dl"><div><dt>겉보기 등급</dt><dd class="num">${fmtMag(m)}</dd></div><div><dt>절대 등급</dt><dd class="num">${fmtMag(st.M)}</dd></div><div><dt>거리</dt><dd class="num">${fmtPc(d)} <small>${fmtLy(d)}</small></dd></div></dl>
+    <p class="zone zone-${abs ? z0 : z}">${abs ? ABS_TXT[z0] : `겉보기 ${fmtMag(m)} ${z==='in' ? '&lt;' : z==='out' ? '&gt;' : '='} 절대 ${fmtMag(st.M)} → ${ZONE_TXT[z]}`}${m > EYE_LIMIT && !abs ? ' · 6등급보다 어두워 맨눈으로 보기 어려워요' : ''}</p>`);
   const rng = $('#distRng');
   if (rng) {
-    rng.disabled = abs;
-    if (document.activeElement !== rng) rng.value = distToRng(sc.dCur(st));
-    setText('#distOut', fmtPc(sc.dCur(st)));
-    setHTML('#distHelp', abs ? '‘지구에서 본 밝기’ 보기에서 거리를 바꿀 수 있어요.' : sc.moved(st) ? `원래 ${fmtPc(distOf(st.m, st.M))}에 있는 별이에요. 거리를 바꿔도 절대 등급(${fmtMag(st.M)})은 그대로예요.` : '같은 별을 더 가깝게 두면 더 밝게 보여요(겉보기 등급이 작아져요).');
+    rng.disabled = K.t>0;
+    if(document.activeElement!==rng||K.t>0)rng.value = Math.max(0,distToRng(d));rng.setAttribute('aria-valuetext',fmtPc(d));
+    setText('#distOut', fmtPc(d));
+    setHTML('#distHelp', abs ? '‘지구에서 본 밝기’ 보기에서 거리를 바꿀 수 있어요.' : sc.moved(st) ? `모형에서 원래 거리는 ${fmtPc(distOf(st.m, st.M))}예요. 거리를 바꿔도 절대 등급(${fmtMag(st.M)})은 그대로예요.` : '같은 별을 더 가깝게 두면 더 밝게 보여요(겉보기 등급이 작아져요).');
     $('#homeOne').disabled = !sc.moved(st);
   }
   // 두 별 비교
@@ -8528,13 +8770,13 @@ function syncStars(why) {
   if (a && b) {
     const ma = sc.mDisp(a), mb = sc.mDisp(b);
     const line = (x, y, mx, my, lab) => { const dm = my - mx; if (Math.abs(dm) < 0.05) return `<p><b>${lab}</b> ${josa(x.name, '과/와')} ${y.name}의 밝기가 거의 같아요.</p>`; const [br, dk] = dm > 0 ? [x, y] : [y, x]; return `<p><b>${lab}</b> ${josa(br.name, '이/가')} ${dk.name}보다 <b>${fmtRatio(ratioOf(dm))}</b> 밝아요 <span class="muted">(등급 차 ${fmtSigned(Math.abs(dm))})</span></p>`; };
-    setHTML('#cmpOut', a === b ? '<p class="muted">서로 다른 두 별을 고르세요.</p>' : line(a, b, abs ? a.M : ma, abs ? b.M : mb, abs ? '10 pc에 두면' : '지금 보기') + line(a, b, a.M, b.M, '실제 밝기(절대)').replace(/<p><b>실제 밝기\(절대\)<\/b>/, '<p><b>실제 밝기</b>'));
+    setHTML('#cmpOut', a === b ? '<p class="muted">서로 다른 두 별을 고르세요.</p>' : line(a,b,magAt(a.M,sc.dCur(a)),magAt(b.M,sc.dCur(b)),abs?'이동 전':'현재 거리') + line(a, b, a.M, b.M, '실제 밝기(절대)').replace(/<p><b>실제 밝기\(절대\)<\/b>/, '<p><b>실제 밝기</b>'));
   }
   const list = STARS.map(x => ({ x, m: sc.mDisp(x) })).sort((p, q) => p.m - q.m);
   setText('#rankTitle', abs ? '밝기 순서 — 모두 10 pc에 두었을 때' : '밝기 순서 — 지구에서 볼 때');
   setHTML('#rankList', list.map(({ x, m }) => `<li class="${x.id === K.sel ? 'on' : ''}"><button data-pick="${x.id}"><span class="sdot sp-${x.sp}"></span><span class="rk-n">${x.name}</span><b class="num">${fmtMag(m)}</b></button></li>`).join(''));
   const vis = sc.stars.map(x => ({ x, m: sc.mDisp(x) })).sort((p, q) => p.m - q.m);   // 지도에 보이는 별(두 별만 보기면 두 별)
-  const status = abs ? `<b>${vis.length === 2 ? '두 별을' : '모든 별을'} 10 pc에 두었어요.</b> 이제 보이는 밝기가 곧 실제 밝기(절대 등급)예요. ${vis.length === 2 ? '실제로 더 밝은' : '가장 밝은'} 별은 <b>${vis[0].x.name}(${fmtMag(vis[0].m)})</b>.`
+  const status = K.t>0&&K.t<1 ? `<b>${st.name}</b> · 이동 중 · 겉보기 등급 ${fmtMag(m)}` : abs ? `<b>${vis.length === 2 ? '두 별을' : '모든 별을'} 10 pc에 두었어요.</b> 이제 겉보기 등급과 절대 등급이 같아요. ${vis.length === 2 ? '실제로 더 밝은' : '가장 밝은'} 별은 <b>${vis[0].x.name}(${fmtMag(vis[0].m)})</b>.`
     : `<b>${st.name}</b> — 거리 ${fmtPc(d)}, 겉보기 ${fmtMag(m)} · 절대 ${fmtMag(st.M)}. ${ZONE_TXT[z]}.${sc.moved(st) ? ' <span class="sub">생각 실험으로 옮긴 거리예요.</span>' : ''}`;
   setHTML('#status', why === 'locked' ? '<span class="warn-t">‘지구에서 본 밝기’ 보기로 바꾸면 별을 옮길 수 있어요.</span>' : status);
   if (sky3d && sky3d.shown) sky3d.sync();
@@ -8549,7 +8791,7 @@ function syncPlace(why) {
   $('#checkBtn').disabled = placed < P.set.length;
   $('#checkBtn').title = placed < P.set.length ? '세 별을 모두 놓으면 확인할 수 있어요' : '';
   const ok = P.set.filter(it => P.zone[it.key] === zoneOf(it.m, it.M)).length;
-  setHTML('#placeMsg', P.checked ? (ok === P.set.length ? `<b>3개 모두 맞았어요.</b> 지도에 실제 거리도 표시했어요. ‘다른 별로’를 눌러 한 번 더!` : `<b>3개 중 ${ok}개 맞았어요.</b> ✗ 표시한 별의 겉보기·절대 등급을 다시 견주어 보세요.`) : placed < P.set.length ? `${P.set.length - placed}개 남았어요.` : '다 놓았어요. 확인해 볼까요?');
+  setHTML('#placeMsg', P.checked ? (ok === P.set.length ? `<b>3개 모두 맞았어요.</b> 등급으로 추정한 거리도 표시했어요. ‘다른 별로’를 눌러 한 번 더!` : `<b>3개 중 ${ok}개 맞았어요.</b> ✗ 표시한 별의 겉보기·절대 등급을 다시 견주어 보세요.`) : placed < P.set.length ? `${P.set.length - placed}개 남았어요.` : '다 놓았어요. 확인해 볼까요?');
   const pick = P.pick ? `<b>(${P.pick})</b>를 골랐어요 — 지도에서 놓을 곳을 누르세요.` : '';
   setHTML('#status', pick || (P.checked ? `확인 결과: ${P.set.map(it => `(${it.key}) ${ZONE_SHORT[zoneOf(it.m, it.M)]}`).join(' · ')}` : '겉보기 등급 &lt; 절대 등급이면 10 pc 안, 같으면 고리 위, 크면 밖이에요. <span class="sub">이 규칙이 맞는지 놓고 확인해 보세요.</span>'));
 }
@@ -8598,7 +8840,7 @@ function pickOpt(oi) {
   buildQuiz();
   const nb = $('#mcqNext') || $('#mcqEnd'); if (nb) nb.focus({ preventScroll: true });
 }
-function mcqGo(i) { mcq.cur = clamp(i, 0, mcq.order.length - 1); mcq.done = false; store.set('mcq', mcq); buildQuiz(); $('#main').scrollTop = 0; }
+function mcqGo(i) { mcq.cur = clamp(i, 0, mcq.order.length - 1); mcq.done = false; store.set('mcq', mcq); buildQuiz(); $('#main').scrollTop = 0; if(innerWidth<=860) window.scrollTo(0,0); }
 
 /* ═════════════ ⑤ 탐구 질문 (정식 §9 규칙) ═════════════ */
 const MIN_CHARS = 20;
@@ -8677,6 +8919,7 @@ function openMini(qid) {
     if (M.room) ctl.push(seg(`mroom-${qid}`, [['1', '교실 조명 켬'], ['0', '끔']], M.state.room ? 1 : 0, '교실 조명'));
     ctl.push(`<div class="chips" role="group" aria-label="거리">${M.chips.map(d => `<button class="chip" data-mdist="${d}" data-q="${qid}" aria-pressed="${d === M.state.d}">${d / 10}<span class="u">cm</span></button>`).join('')}</div>`);
   } else if (M.type === 'sky') ctl.push(seg(`mview-${qid}`, [['app', '지구에서 본 밝기'], ['abs', '모두 10 pc에 두기']], 'app', '보기'));
+  if(M.type==='place')ctl.push(`<button class="btn primary" data-mcheck="${qid}" disabled>위치 확인</button>`);
   ctl.push(`<button class="btn small ghost" data-mreset="${qid}">${icon('reset')}처음으로</button>`);
   fig.innerHTML = `<figcaption><span class="tag">간이 실험</span><b>${M.title}</b><span class="how">${M.how}</span></figcaption>
     <div class="mini-stage mini-${M.type}${M.strip ? ' tall' : ''}" id="ms-${qid}"></div><p class="mini-result" id="mr-${qid}" aria-live="polite"></p><div class="mini-ctl">${ctl.join('')}</div>`;
@@ -8694,8 +8937,8 @@ function miniResult(qid) {
   if (M.type === 'bench') {
     const v = sensorRead(s.d, s.lamp, s.room), base = sensorRead(D_REF, s.lamp, s.room);
     t = `${LAMPS[s.lamp].name}${M.room ? ` · 교실 조명 ${s.room ? '켬' : '끔'}` : ''} · 센서 <b>${f1(s.d / 10)} cm</b> → <b class="num">${fmtNum(v)} lx</b>`;
-    if (Math.abs(s.d - D_REF) > 1) t += ` <span class="sub">(20 cm일 때 ${fmtNum(base)} lx의 ${(v / base).toFixed(2)}배)</span>`;
-    if (M.strip) t += ` · 빛 다발 ${fmtCells(beamCells(s.d))}`;
+    if(Math.abs(s.d-D_REF)>1)t+=` <span class="sub">(20 cm 기준의 ${benchRatio(s)})</span>`;
+    if (s.beam) t += ` · 빛 다발 ${fmtCells(beamCells(s.d))}`;
     $$(`[data-mdist][data-q="${qid}"]`).forEach(c => c.setAttribute('aria-pressed', String(+c.dataset.mdist === s.d)));
     if (M.lamp) syncSeg(`mlamp-${qid}`, s.lamp);
     if (M.room) syncSeg(`mroom-${qid}`, s.room ? 1 : 0);
@@ -8705,8 +8948,10 @@ function miniResult(qid) {
     syncSeg(`mview-${qid}`, s.view);
   } else {
     const P = s.place;
+    const done=P.set.every(it=>P.zone[it.key]);$(`[data-mcheck="${qid}"]`).disabled=!done;
     t = '놓은 곳: ' + P.set.map(it => `(${it.key}) <b>${P.zone[it.key] ? ZONE_SHORT[P.zone[it.key]] : '안 놓음'}</b>`).join(' · ');
   }
+  if(M.type==='place'&&s.place.checked)t+=' · '+s.place.set.filter(it=>s.place.zone[it.key]===zoneOf(it.m,it.M)).length+' / 3 정답';
   setHTML(`#mr-${qid}`, t);
 }
 function miniAct(el) {
@@ -8739,7 +8984,7 @@ function theoryLink(c) {
     return '센서를 20 cm에서 40 cm로 옮겼을 때 1,000 lx가 250 lx(1/4배)로 줄어든 것이 이 때문이에요.';
   }
   if (c.id === 'mag') return '별 지도의 ‘두 별 밝기 비교’에서 등급 차가 5이면 약 100배로 나와요.';
-  if (c.id === 'abs') return '광원 A를 40 cm, 광원 B를 20 cm에 두면 둘 다 250 lx로 같아 보이지만, 같은 거리에서 재면 A가 4배 밝아요.';
+  if (c.id === 'abs') return '광원 A를 40 cm, 광원 B를 20 cm에 두면 둘 다 250 lx로 같아 보이지만, 교실 조명을 끄고 같은 거리에서 재면 A의 조도가 B의 4배예요.';
   return '‘위치 찾기’에서 (가)는 −1.5 < 1.4라서 10 pc 고리 안쪽에 놓여요.';
 }
 function openTheory(focusId) {
@@ -8762,31 +9007,32 @@ function openHelp() {
   const nameCnt = LEARN_KEYS.length;
   openModal('도움말', `<div class="help-doc">
     <h3>이렇게 해 보세요</h3>
-    <ol><li><b>빛의 세기 실험</b> — 조도 센서를 끌거나 거리 단추(20·30·40·60·80 cm)를 눌러 옮기고 <b>기록하기</b>. 기록표의 ‘20 cm와 비교’와 그래프로 규칙을 찾아요. 교실 조명을 켜면 어떻게 달라지는지도 보세요.${CAN3D ? ' 장면 위 <b>3D</b> 단추를 누르면 빛 다발이 퍼지는 모습을 돌려 볼 수 있어요.' : ''}</li>
-      <li><b>카메라 조도계</b> — 실제 손전등·전구 앞에서 기기 카메라로 재요. 렌즈를 흰 종이로 덮고, 20 cm에서 <b>노출 고정</b> 뒤 거리를 바꾸며 기록해요. 카메라 값은 lx가 아니라 <b>상대 밝기</b>예요.</li>
+    <ol><li><b>빛의 세기 실험</b> — 조도 센서를 끌거나 거리 단추(20·30·40·60·80 cm)를 눌러 옮기고 <b>기록하기</b>. 기록표의 ‘20 cm 대비’와 그래프로 규칙을 찾아요. 교실 조명을 켜면 어떻게 달라지는지도 보세요.${CAN3D ? ' 장면 위 <b>3D</b> 단추를 누르면 빛 다발이 퍼지는 모습을 돌려 볼 수 있어요.' : ''}</li>
+      <li><b>카메라 조도계</b> — 실제 손전등·전구 앞에서 기기 카메라로 재요. 렌즈를 흰 종이로 덮고, 20 cm에서 <b>노출 고정</b> 뒤 거리를 바꾸며 기록해요. 카메라는 <b>상대 밝기</b>를 표시해요. 거리 입력 범위는 5~300 cm예요. 노출·카메라 방향·광원은 일정하게 유지하세요.</li>
       <li><b>별의 등급과 거리</b> — 별을 눌러 고르고 끌어서 거리를 바꿔 보세요(생각 실험). ‘모두 10 pc에 두기’를 누르면 절대 등급으로 비교돼요. ‘위치 찾기’에서는 (가)~(다)를 10 pc 고리의 안·위·밖에 놓아요.</li>
       <li><b>객관식 문제</b> 12문제와 <b>탐구 질문</b> 3문항으로 정리하고, <b>학습 리포트</b>를 인쇄(PDF로 저장)해 제출해요.</li></ol>
     <h3>단축키</h3>
     <p class="keys"><kbd>F</kbd> 전체화면 · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · <kbd>Esc</kbd> 창 닫기·전체화면 나가기<br>센서·별에 포커스를 두고 <kbd>←</kbd><kbd>→</kbd>(센서 1 cm, <kbd>Shift</kbd> 10 cm) · <kbd>↑</kbd><kbd>↓</kbd>(별 거리) · 객관식 <kbd>1</kbd>~<kbd>5</kbd>${CAN3D ? '<br>3D 장면에 포커스를 두고 <kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> 돌려 보기 · <kbd>+</kbd><kbd>−</kbd> 확대·축소 · <kbd>Home</kbd> 처음 시점' : ''}</p>
     <h3>결과 저장</h3>
-    <p>실험 화면 오른쪽 위 <b>결과 저장</b>(또는 <kbd>C</kbd>)을 누르면 지금 장면과 조건·값이 담긴 PNG 한 장이 기기의 다운로드 폴더에 저장돼요(iPad는 저장 확인 창). 카메라 화면은 미리보기와 기록 그래프를 함께 저장해요.</p>
+    <p>실험 화면 오른쪽 위 <b>결과 저장</b>(또는 <kbd>C</kbd>)을 누르면 지금 장면과 조건·값이 담긴 PNG 한 장이 기기에 저장돼요. 처음에는 이름 없이 저장하거나 학번과 이름을 넣을 수 있어요. 카메라 화면은 미리보기와 기록 그래프를 함께 저장해요.</p>
     <h3>학습 리포트</h3>
     <p>탐구 질문 끝의 <b>학습 리포트 만들기</b>(또는 위쪽 리포트 단추·<kbd>R</kbd>)를 누르고 넣을 내용을 고른 뒤 인쇄 창에서 <b>PDF로 저장</b>을 고르세요. 파일 이름은 <b>${LAB_FILE}_학번_이름_날짜.pdf</b>로 정해져요.</p>
     <h3>모형의 조건과 한계</h3>
-    <ul><li>광원은 크기가 없는 점광원으로 보고, 빛의 세기가 거리의 제곱에 반비례하도록 계산해요. 광원 A는 20 cm에서 1,000 lx, 광원 B는 같은 거리에서 그 1/4이에요. 센서는 1 lx 단위로 읽어요.</li>
+    <ul><li>광원은 크기가 없는 점광원으로 보고, 센서가 빛을 정면으로 받을 때 광원에 의한 조도(lx)가 거리의 제곱에 반비례하도록 계산해요. 광도는 A 40 cd, B 10 cd로 고정돼요. 광원 A는 20 cm에서 1,000 lx, 광원 B는 같은 거리에서 그 1/4이에요. 센서 값은 1 lx 단위로 반올림해요. 조도 비와 예상 곡선은 반올림 전 값으로 구해요.</li>
       <li>교실 조명을 켜면 센서에 약 ${ROOM_LUX} lx가 거리와 관계없이 더해진다고 가정했어요.</li>
-      <li>‘빛 다발’은 20 cm에서 센서 면(한 변 5 cm)에 딱 맞는 사각뿔로 그린 설명 그림이에요. 화면 밝기는 실제 빛의 세기를 모니터 밝기로 바꾸어 그렸어요.${CAN3D ? ' 3D 보기의 종이판(한 변 30 cm)은 빛 다발이 비추는 넓이를 보여 주려고 센서 자리에 세운 것이에요.' : ''}</li>
-      <li>별의 등급은 교과서 표기와 밝은 별 목록 값을 0.1 등급으로 반올림했어요. 거리는 두 등급에서 계산했고(식은 고등학교에서 배워요), 지도의 거리 눈금은 10배마다 같은 간격이에요. 태양(1 AU)은 눈금 밖 특별 자리에 두었어요.${CAN3D ? ' 3D 별 지도의 방향은 실제 하늘에서의 방향이고, 거리는 10배씩 커지는 눈금이에요. 태양은 1년 동안 하늘에서 보이는 방향이 바뀌어서 그중 한 방향에 두었어요.' : ''}</li>
+      <li>‘빛 다발’은 20 cm에서 센서 면(한 변 5 cm)에 딱 맞는 사각뿔로 그린 설명 그림이에요. 모눈 한 칸은 가로·세로 5 cm예요. 중심 조도와 빛 다발의 단면적을 비교해요. 그림의 밝기는 비교용이고 전구와 센서 크기는 과장했어요.${CAN3D ? ' 3D 보기의 종이판(한 변 30 cm)은 빛 다발이 비추는 넓이를 보여 주려고 센서 자리에 세운 것이에요.' : ''}</li>
+      <li>별의 등급은 수업용 대표값이에요. 같은 파장대에서 성간 소광과 변광을 무시하고, 반올림된 두 등급으로 거리를 추정했어요. 예를 들어 폴룩스의 10 pc는 모형값이며 정밀 관측 거리가 아니에요. 별의 크기와 색은 구별을 위한 표시예요. 지도의 거리 눈금은 10배마다 같은 간격이에요. 태양(1 AU)은 눈금 밖 특별 자리에 두었어요.${CAN3D ? ' 3D 별 지도의 방향은 실제 하늘에서의 방향이고, 거리는 10배씩 커지는 눈금이에요. 태양은 1년 동안 하늘에서 보이는 방향이 바뀌어서 그중 한 방향에 두었어요.' : ''}</li>
       <li>‘거리 바꿔 보기’는 같은 별을 다른 거리에 둔다고 가정한 생각 실험이에요. 실제 별의 거리는 바뀌지 않아요.</li>
-      <li>카메라 값은 화소를 빛의 양으로 되돌려 가운데 원을 1초 평균한 상대 밝기예요. 카메라의 자동 보정 때문에 1/4, 1/9에서 조금 벗어날 수 있어요.</li></ul>
-    <h3>출처와 제작</h3>
+      <li>카메라 값은 가운데 영역의 영상 신호를 약 1초간 평균한 상대 밝기예요. 노출과 영상 보정, 반사광 때문에 이론과 크게 다를 수 있어요. 기기 조도 센서만 lx를 표시해요.</li></ul>
+    <h3>출처와 제작</h3><p>과학 근거 · <a href="https://cie.co.at/eilvterm/17-25-104" target="_blank" rel="noopener noreferrer">국제조명위원회(CIE) 광도와 조도</a> · <a href="https://www.esa.int/articles/about-us/directorates/science/m" target="_blank" rel="noopener noreferrer">ESA 등급의 정의</a> · <a href="https://astronomy.nmsu.edu/wlyra/StarCourse/sc_02.pdf#page=46" target="_blank" rel="noopener noreferrer">뉴멕시코주립대 거리와 등급</a> · <a href="https://itu.physics.uiowa.edu/labs/advanced/stellar-photometry" target="_blank" rel="noopener noreferrer">아이오와대 별의 밝기와 등급</a></p><p>그림과 별의 대표 등급은 송쌤과학 「별의 밝기」 v2.0.1의 자료를 사용했어요. 3D 장면은 Three.js를 사용해요.</p>
     <p>2022 개정 중학교 과학 ‘별과 우주’ 단원 여러 교과서의 탐구(광원으로부터의 거리에 따른 빛의 세기, 별의 등급을 이용한 거리 비교)를 참고해 새로 구성했어요. 성취기준 [9과15-01].</p>
     <h3>기록 지우기</h3>
-    <p>기록표·객관식·탐구 질문 답안·학번과 이름은 이 탭에만 저장되고, 탭을 닫으면 지워져요.</p>
-    <button class="btn" id="wipeBtn">${icon('trash')}이 탭의 모든 기록 지우기</button>
+    <p>학습 기록은 현재 탭에서만 사용해요. 공용 기기를 넘기기 전에 아래 버튼으로 기록을 지우세요.</p>
+    <button class="btn" id="wipeBtn">${icon('trash')}다음 학생으로 · 기록 지우기</button> <button class="btn" id="resetPrefs">화면 설정 초기화</button>
     <div class="brandblock">🧪 송쌤과학 (Song Ssaem Science)<br>ⓒ 2026 송세호 | 아주중학교<br>📺 YouTube: <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer">@songsamscience</a> 📷 Instagram: <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer">@songsamscience</a><br>⚠ 무단 복제·상업적 이용 금지</div>
     <p class="ver-line">v${APP_VERSION} · ${APP_DATE}</p></div>`, {
     onOpen: () => {
+      $('#resetPrefs').onclick=()=>{applyTheme('dark');setViewMode('bench','flat');setViewMode('stars','3d');if(S.screen==='bench')applyBenchView();if(S.screen==='stars'&&S.starMode==='explore')applyStarsView();closeModal();toast('테마와 보기 방식을 처음 설정으로 돌렸어요. 학습 기록은 그대로예요.');};
       $('#wipeBtn').onclick = () => openModal('모든 기록을 지울까요?', `<p>이 탭에 남은 다음 기록이 모두 지워져요.</p><ul class="wipe-list"><li>빛의 세기 실험·카메라 조도계 기록표</li><li>별 지도에서 옮긴 별과 위치 찾기</li><li>객관식 답과 탐구 질문 답안(처음 답안 잠금·다시 쓴 답안 포함)</li><li>학습 리포트에 쓴 학번·이름</li></ul><p class="muted">테마 설정은 남아요.</p>
         <div class="dialog-actions"><button class="btn" data-close>그대로 두기</button><button class="btn primary" id="wipeYes">모두 지우기</button></div>`, {
         narrow: true, onOpen: () => {
@@ -8796,7 +9042,9 @@ function openHelp() {
             Object.assign(B, { d: 200, lamp: 'A', room: false, beam: true });
             Object.assign(K, { view: 'app', t: 0, sel: 'sirius', dist: {}, ang: {}, place: newPlace(PLACE_BASE), pair: false, cmp: ['sirius', 'betelgeuse'] });
             mcq = null; mcq = newMcq(false);
-            closeModal(); go(S.screen); toast('이 탭의 기록을 모두 지웠어요.');
+            cam.stop(true);generation++;pictureConsent=null;$('#printview').innerHTML='';$('#modalBody').innerHTML='';$('#drawerBody').innerHTML='';$('#live').textContent='';
+            Object.assign(S,{starMode:'explore',curve:{bench:true,cam:false},camDist:200});
+            closeModal(); go('bench'); toast('모든 학습 기록을 지웠어요. 다음 학생이 시작할 수 있어요.');
           };
         },
       });
@@ -8832,10 +9080,15 @@ function inlineArt(root) {
 function svgToImage(svg, outW) {
   const clone = svg.cloneNode(true);
   inlineTree(svg, clone);
+  if(svg.matches('.plane .bench-svg')){
+    const strip=svg.querySelector('.l-strip');if(strip)clone.children[[...svg.children].indexOf(strip)].style.display='inline';
+    if(!svg.classList.contains('strip-only'))clone.setAttribute('viewBox','-215 -350 1400 800');
+    clone.style.display='block';
+  }
   clone.querySelectorAll('.focus-ring,[data-noexport]').forEach(e => e.remove());
   clone.querySelectorAll('[tabindex]').forEach(e => e.removeAttribute('tabindex'));
   inlineArt(clone);
-  const vb = svg.viewBox.baseVal, outH = Math.round(outW * vb.height / vb.width);
+  const vb = clone.viewBox.baseVal, outH = Math.round(outW * vb.height / vb.width);
   clone.setAttribute('width', outW); clone.setAttribute('height', outH); clone.setAttribute('xmlns', NS);
   clone.style.removeProperty('--px');
   const data = new XMLSerializer().serializeToString(clone);
@@ -8848,18 +9101,27 @@ function wrapText(ctx, text, maxW) {
   if (line) lines.push(line);
   return lines;
 }
+let pictureConsent=null,generation=0;
 async function capture() {
+  if(!isLab() || $('dialog[open]')) return;
+  if(pictureConsent===null){
+    openModal('실험 결과 저장',`<p>지금 장면과 조건을 PNG로 저장해요. ${S.screen==='camera'?'카메라 미리보기도 포함돼요. 얼굴이나 개인정보가 보이지 않는지 확인하세요.':''}</p><p class="help">학번과 이름은 선택 사항이에요. 이 탭에서만 사용해요.</p><div class="dialog-actions"><button class="btn" id="namedPic">학번·이름 넣기</button><button class="btn primary" id="anonPic">이름 없이 저장</button></div>`,{narrow:true,onOpen:()=>{
+      $('#anonPic').onclick=()=>{pictureConsent=false;closeModal();capture()};
+      $('#namedPic').onclick=()=>askStudent(()=>{pictureConsent=true;closeModal();capture()},false);
+    }});return;
+  }
+  const author=pictureConsent===false?'':[student.sid,student.name].join(' ');
   if (!isLab()) return;
   const btn = $('#saveBtn'); if (!btn || btn.getAttribute('aria-busy') === 'true') return;
   btn.setAttribute('aria-busy', 'true');
   const slow = setTimeout(() => toast('결과 이미지를 만드는 중이에요…'), 700);
   try {
-    const css = getComputedStyle(document.documentElement), tok = n => css.getPropertyValue(n).trim();
-    let lines, parts = [];
+    const css=getComputedStyle(document.documentElement), palette=Object.fromEntries(['--st-bg-1','--st-accent','--st-text-1','--st-text-2','--surface-1','--line-2','--text-1','--text-2'].map(n=>[n,css.getPropertyValue(n).trim()])),tok=n=>palette[n];
+    const savedTime=new Date(); let lines, parts = [];
     const sc = SCREEN_BY[S.screen];
     if (S.screen === 'camera') {
-      const recTxt = camRecs.length ? '기록: ' + camRecs.slice().sort((a, b) => a.d - b.d).map(r => `${f1(r.d / 10)} cm ${fmtCamV(r)}${r.src === 'als' ? ' lx' : ''}`).join(' · ') : '기록 없음';
-      lines = { cond: `${cam.src === 'als' ? '기기 조도 센서(lx)' : `카메라(${cam.facing === 'user' ? '앞' : '뒤'}) · 노출 고정 ${cam.locked ? '켬' : '끔'} · 값은 상대 밝기`} · 지금 거리 ${f1(S.camDist / 10)} cm · 지금 값 ${cam.on ? cam.shown() : '—'}`, state: recTxt };
+      const recTxt = camRecs.length ? '기록: ' + camRecs.slice().sort((a, b) => a.d - b.d).map(r => `${f1(r.d / 10)} cm ${fmtCamV(r)}${r.src === 'als' ? ' lx' : ' (상대 밝기)'}`).join(' · ') : '기록 없음';
+      lines = { cond: `${cam.src === 'als' ? '기기 조도 센서(lx)' : `카메라(${cam.facing === 'user' ? '앞' : '뒤'}) · 노출 고정 ${cam.locked ? '켬' : '끔'} · 값은 상대 밝기`} · 지금 거리 ${f1(S.camDist / 10)} cm · 지금 값 ${cam.on&&cam.val!=null ? cam.shown()+' '+cam.unit() : '—'}`, state: recTxt };
       // 왼쪽: 카메라 화면(또는 준비 그림), 오른쪽: 기록 그래프
       const W = 1600, Hs = 600, left = document.createElement('canvas'); left.width = 800; left.height = Hs;
       const lc = left.getContext('2d'); lc.fillStyle = tok('--st-bg-1') || '#101826'; lc.fillRect(0, 0, 800, Hs);
@@ -8871,19 +9133,20 @@ async function capture() {
         lc.fillStyle = tok('--st-text-1'); lc.font = `800 44px 'Pretendard Variable', Pretendard, sans-serif`; lc.textAlign = 'center'; lc.fillText(`${cam.shown()} ${cam.src === 'als' ? 'lx' : ''}`, 400, Hs - 40);
       } else { lc.fillStyle = tok('--st-text-2'); lc.font = `600 28px 'Pretendard Variable', Pretendard, sans-serif`; lc.textAlign = 'center'; lc.fillText(cam.src === 'als' ? `조도 센서 ${cam.on ? cam.shown() + ' lx' : '꺼짐'}` : '카메라 꺼짐', 400, Hs / 2); }
       parts.push({ canvas: left, x: 0, y: 0, w: 800, h: Hs });
-      const gsvg = $('#camGraph svg');
+      lines.generation=generation;lines.savedTime=savedTime;lines.author=author; const gsvg = $('#camGraph svg');
       if (gsvg) { const g = await svgToImage(gsvg, 760); parts.push({ img: g.img, x: 820, y: (Hs - g.h * 760 / g.w) / 2, w: 760, h: g.h * 760 / g.w }); }
       await band(W, Hs, parts, lines, sc, tok, 'surface-1');
     } else {
       const svg = cur.scene && cur.scene.svg; if (!svg) throw new Error('noscene');
-      lines = cur.scene.statusLines();
+      lines = cur.scene.statusLines(); lines.generation=generation;lines.savedTime=savedTime;lines.author=author;
       if (S.screen === 'bench') { const rs = benchRecs.filter(r => r.lamp === B.lamp && !!r.room === !!B.room).sort((a, b) => a.d - b.d); if (rs.length) lines.state += ' · 기록: ' + rs.map(r => `${f1(r.d / 10)} cm ${fmtNum(r.v)} lx`).join(', '); }
       const r = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal, fit = Math.min(r.width / vb.width, r.height / vb.height);
       const outW = Math.round(Math.min(2400, Math.max(1200, vb.width * fit * 2)));
-      const g = await svgToImage(svg, outW);
+      const pending = svgToImage(svg, outW);
       const s3 = S.screen === 'bench' ? (bench3d && bench3d.shown ? bench3d : null) : S.screen === 'stars' ? (sky3d && sky3d.shown ? sky3d : null) : null;
+      const shot=s3 && s3.snapshot(), g=await pending;
       if (s3) {   // 3D 보기: 위에 3D 장면(이름표 포함), 아래에 평면 그림의 띠(‘종이판’ 또는 ‘등급 자’ — viewBox가 띠만 가리키고 있다)
-        const shot = s3.snapshot(), h3 = Math.round(outW * shot.height / shot.width);
+        const h3 = Math.round(outW * shot.height / shot.width);
         parts.push({ canvas: shot, x: 0, y: 0, w: outW, h: h3 }, { img: g.img, x: 0, y: h3, w: g.w, h: g.h });
         await band(outW, h3 + g.h, parts, lines, sc, tok);
       } else {
@@ -8891,7 +9154,7 @@ async function capture() {
         await band(outW, g.h, parts, lines, sc, tok);
       }
     }
-    if (!REDUCED) { const f = document.createElement('div'); f.className = 'shutter'; $('#stage').appendChild(f); setTimeout(() => f.remove(), 340); }
+    if (!REDUCED && $('#stage')) { const f = document.createElement('div'); f.className = 'shutter'; $('#stage').appendChild(f); setTimeout(() => f.remove(), 340); }
   } catch (e) {
     toast('이미지로 저장하지 못했어요. 기기의 화면 캡처를 이용해 주세요.', { error: true });
   } finally { clearTimeout(slow); btn.removeAttribute('aria-busy'); }
@@ -8915,19 +9178,20 @@ async function band(outW, outH, parts, lines, sc, tok) {
   for (const l of condL) { y += 26 * k; ctx.fillText(l, pad, y); }
   ctx.fillStyle = tok('--text-2');
   for (const l of stateL) { y += 26 * k; ctx.fillText(l, pad, y); }
-  const now = new Date(), p2 = n => String(n).padStart(2, '0');
+  const now = lines.savedTime, p2 = n => String(n).padStart(2, '0');
   ctx.textAlign = 'right'; let ry = outH + pad + 30 * k; const rx = outW - pad;
   ctx.fillStyle = tok('--text-2'); ctx.font = `500 ${font(15 * k)}`;
   ctx.fillText(`${now.getFullYear()}-${p2(now.getMonth() + 1)}-${p2(now.getDate())} ${p2(now.getHours())}:${p2(now.getMinutes())}`, rx, ry); ry += 26 * k;
   ctx.fillText('© 송쌤과학 · @songsamscience', rx, ry);
+  ctx.fillText('v'+APP_VERSION+(lines.author?' · '+lines.author:''),rx,ry+26*k,rightW);
   ctx.textAlign = 'left';
   const blob = await new Promise(ok => cv.toBlob(ok, 'image/png'));
   if (!blob) throw new Error('blob');
   const fname = `${LAB_FILE}_실험결과_${now.getFullYear()}${p2(now.getMonth() + 1)}${p2(now.getDate())}-${p2(now.getHours())}${p2(now.getMinutes())}.png`.replace(/[\\/:*?"<>|\s]/g, '');
-  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
+  if(lines.generation!==generation)return;const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = fname; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
-  window.__lastCapture = { name: fname, w: cv.width, h: cv.height, url: cv.toDataURL('image/png') };
-  toast(`실험 결과를 PNG로 저장했어요 — ${fname}`);
+  
+  toast(`PNG 다운로드를 요청했어요 · ${fname}`);
 }
 
 /* ═════════════ 학습 리포트 (인쇄 → PDF로 저장) ═════════════
@@ -8947,8 +9211,8 @@ function askStudent(cb, force) {
         student = { sid, name }; store.set('student', student); closeModal(); cb();
       };
       $('#sidOk').onclick = done;
-      ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); done(); } }));
-      setTimeout(() => $('#sidIn').focus(), 30);
+      ['#sidIn', '#nameIn'].forEach(s => $(s).addEventListener('keydown', e => { if (!e.isComposing && e.key === 'Enter') { e.preventDefault(); done(); } }));
+      setTimeout(() => $('#sidIn')?.focus(), 30);
     },
   });
 }
@@ -8961,14 +9225,17 @@ function openReport() {
       <label class="check"><input type="checkbox" id="opRec" ${nb + nc ? 'checked' : 'disabled'}><span>실험 기록표·그래프 ${nb + nc ? `(빛의 세기 실험 ${nb}개${nc ? ` · 카메라 조도계 ${nc}개` : ''})` : '(아직 기록이 없어요)'}</span></label>
       <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}><span>객관식 결과 ${nm ? `(${nm}문제 풂)` : '(아직 풀지 않았어요)'}</span></label>
       <label class="check"><input type="checkbox" id="opAns" ${na ? 'checked' : 'disabled'}><span>탐구 질문 답안 ${na ? `(${na} / ${INQ.length}문항)` : '(아직 쓴 답안이 없어요)'}</span></label>
-      <label class="check"><input type="checkbox" id="opModel"><span>모범 답안 함께 인쇄</span></label></fieldset>
+      <label class="check"><input type="checkbox" id="opModel" ${Object.values(locks).some(Boolean) && na?"":"disabled"}><span>이미 열어 본 모범 답안만 포함</span></label></fieldset>
     <p class="rp-file">인쇄 창에서 ‘PDF로 저장’을 고르면 파일 이름이 <code>${LAB_FILE}_학번_이름_${todayStr()}.pdf</code>로 정해져요.</p>
-    <div class="dialog-actions"><button class="btn" data-close>닫기</button><button class="btn primary" id="rpPrint">${icon('report')}학습 리포트 인쇄(PDF로 저장)</button></div>`, {
+    <div class="dialog-actions"><button class="btn" data-close>닫기</button><button class="btn primary" id="rpPrint" ${nb+nc+nm+na?"":"disabled"}>${icon('report')}인쇄 미리보기</button></div>`, {
     onOpen: () => {
       const ch = $('#rpChange'); if (ch) ch.onclick = () => askStudent(openReport, true);
       $('#rpPrint').onclick = () => {
         const o = { rec: $('#opRec').checked, mcq: $('#opMcq').checked, ans: $('#opAns').checked, model: $('#opModel').checked };
-        askStudent(() => { closeModal(); o.day = todayStr(); printDoc(() => reportHtml(o), reportName(o.day)); });
+        if(!o.rec&&!o.ans&&!o.mcq){$('#rpPrint').textContent='위에서 내용을 선택하세요';return;}
+        askStudent(() => { closeModal(); o.day = todayStr();
+          openModal('학습 리포트 미리보기',`<div class="previewDoc">${reportHtml(o)}</div><div class="dialog-actions"><button class="btn" id="rpBack">다시 선택</button><button class="btn primary" id="doPrint">인쇄 · PDF 저장</button></div>`,{onOpen:()=>{$('#rpBack').onclick=openReport;$('#doPrint').onclick=()=>{closeModal();printDoc(()=>reportHtml(o),reportName(o.day));};}});
+        });
       };
     },
   });
@@ -8984,21 +9251,21 @@ function reportHtml(o) {
     const rows = benchRecs.slice().sort((a, b) => COND_ORDER.indexOf(condKey(a)) - COND_ORDER.indexOf(condKey(b)) || a.d - b.d);
     const tb = `<table class="pv-t"><thead><tr><th>조건</th><th class="num">거리</th><th class="num">빛의 세기</th><th class="num">20 cm와 비교</th></tr></thead><tbody>${rows.map(r => {
       const base = benchRecs.find(x => condKey(x) === condKey(r) && x.d === D_REF);
-      return `<tr><td>${condName(condKey(r))}</td><td class="num">${f1(r.d / 10)} cm</td><td class="num">${fmtNum(r.v)} lx</td><td class="num">${base ? (r.d === D_REF ? '기준' : fmtTimes(r.v / base.v)) : '—'}</td></tr>`;
+      return `<tr><td>${condName(condKey(r))} · ${recTime(r)}</td><td class="num">${f1(r.d / 10)} cm</td><td class="num">${fmtNum(r.v)} lx</td><td class="num">${base ? (r.d === D_REF ? '기준' : benchRatio(r)) : '—'}</td></tr>`;
     }).join('')}</tbody></table>`;
     const series = COND_ORDER.map((k, i) => {
       const pts = benchRecs.filter(r => condKey(r) === k).map(r => [r.d / 10, r.v]).sort((a, b) => a[0] - b[0]);
       const base = benchRecs.find(r => condKey(r) === k && r.d === D_REF);
-      return { key: k, cls: 's' + (i + 1), kind: MARKS[i + 1], name: condName(k), pts, base: base ? [20, base.v] : null };
+      return { key: k, cls: 's' + (i + 1), kind: MARKS[i + 1], name: condName(k), pts, lamp:k[0], room:k[1]==='1', base:[20,luxAt(200,k[0],k[1]==='1')] };
     }).filter(s => s.pts.length);
-    const g = graphSVG(series, { curve: S.curve.bench, yLabel: '빛의 세기 (lx)', label: '거리에 따른 빛의 세기 기록 그래프' });
-    sec('빛의 세기 실험 — 거리에 따른 빛의 세기', tb + `<div class="pv-fig">${g}</div><p class="pv-legend">${series.map(s => s.name).join(' · ')}${S.curve.bench ? ' · 점선: 20 cm 값에서 그린 예상 곡선' : ''}</p>`);
+    const g = graphSVG(series, { curve: S.curve.bench, yLabel: '조도 (lx)', label: '거리에 따른 빛의 세기 기록 그래프' });
+    sec('거리와 빛의 세기 · 조도 측정', tb + `<div class="pv-fig">${g}</div><p class="pv-legend">${series.map(s => s.name).join(' · ')}${S.curve.bench ? ' · 점선: 모형 예상값' : ''}</p>`);
   }
   if (o.rec && camRecs.length) {
     const rows = camRecs.slice().sort((a, b) => (a.src > b.src ? 1 : a.src < b.src ? -1 : 0) || a.d - b.d);
     sec('카메라 조도계 — 거리에 따른 밝기', `<table class="pv-t"><thead><tr><th>측정 방법</th><th class="num">거리</th><th class="num">값</th><th class="num">기준과 비교</th></tr></thead><tbody>${rows.map(r => {
       const b = camBase(r.src), same = b && b.id === r.id;
-      return `<tr><td>${r.src === 'als' ? '기기 조도 센서 (lx)' : `카메라 (상대 밝기${r.locked ? ', 노출 고정' : ''})`}</td><td class="num">${f1(r.d / 10)} cm</td><td class="num">${fmtCamV(r)}${r.src === 'als' ? ' lx' : ''}</td><td class="num">${b ? (same ? '기준' : fmtTimes(r.v / b.v)) : '—'}</td></tr>`;
+      return `<tr><td>${recTime(r)} · ${r.src === 'als' ? '기기 조도 센서 (lx)' : `카메라 (상대 밝기${r.locked ? ', 노출 고정' : ''})`}</td><td class="num">${f1(r.d / 10)} cm</td><td class="num">${fmtCamV(r)}${r.src === 'als' ? ' lx' : ''}</td><td class="num">${b ? (same ? '기준' : b.v>0?fmtTimes(r.v / b.v):'비교 불가') : '—'}</td></tr>`;
     }).join('')}</tbody></table>`);
   }
   if (o.mcq && mcq) {
@@ -9013,7 +9280,7 @@ function reportHtml(o) {
       const tags = [locks[q.id] ? '모범 답안 열람함' : a ? '열람 전 스스로 작성' : '아직 쓰지 않음', hints[q.id] ? '힌트 봄' : '', r ? '모범 답안 보고 다시 씀' : ''].filter(Boolean).join(' · ');
       body += `<article class="pv-q"><h3>${i + 1}. ${q.short}</h3><p class="pv-qq">${q.q}</p>${q.table ? figTable(q.table) : ''}<p class="pv-tags">${tags}</p>
         <div class="pv-ans ${r || o.model ? 'cols' : ''}"><div><h4>${r ? '처음 쓴 답안' : '내가 쓴 답안'}</h4><p>${a ? escapeHtml(a).replace(/\n/g, '<br>') : '<span class="pv-empty">쓰지 않음</span>'}</p></div>
-        ${r ? `<div><h4>모범 답안을 보고 다시 쓴 답안</h4><p>${escapeHtml(r).replace(/\n/g, '<br>')}</p></div>` : ''}${o.model ? `<div><h4>모범 답안</h4><p>${q.model}</p></div>` : ''}</div></article>`;
+        ${r ? `<div><h4>모범 답안을 보고 다시 쓴 답안</h4><p>${escapeHtml(r).replace(/\n/g, '<br>')}</p></div>` : ''}${o.model && locks[q.id] ? `<div><h4>모범 답안</h4><p>${q.model}</p></div>` : ''}</div></article>`;
     });
     sec('탐구 질문', body);
   }
@@ -9044,7 +9311,7 @@ function parseHash(h) {
 }
 function syncHash() {
   const h = '#' + (S.screen === 'stars' && S.starMode === 'place' ? 'place' : S.screen);
-  if (location.hash !== h) try { history.replaceState(null, '', h); } catch (e) { }
+  if (location.hash !== h) try { history[!location.hash || location.hash.includes('?') ? 'replaceState':'pushState'](null, '', h); } catch (e) { }
 }
 function applyHash(h) {
   const p = parseHash(h); if (!p) return false;
@@ -9192,36 +9459,39 @@ function bind() {
   document.addEventListener('click', e => {
     const t = e.target.closest('button,a,[data-go]'); if (!t) return;
     if (t.matches('[data-close]')) { const d = t.closest('dialog'); if (d) d.close(); return; }
-    if (t.dataset.go) { const mode = t.dataset.mode; if (mode) { S.starMode = mode; saveUI(); } if ($('#drawer').open) $('#drawer').close(); go(t.dataset.go); return; }
+    if(t.closest('#rail')&&t.getAttribute('aria-current')==='page'){if(innerWidth<=860)scrollTo(0,0);return;}
+    if(t.dataset.go) { const mode = t.dataset.mode; if (mode) { S.starMode = mode; saveUI(); } if ($('#drawer').open) $('#drawer').close(); go(t.dataset.go); return; }
     const id = t.id;
     if (id === 'themeBtn') return toggleTheme();
     if (id === 'fullBtn') return toggleFull();
     if (id === 'helpBtn' || id === 'dHelp') { if ($('#drawer').open) $('#drawer').close(); return openHelp(); }
     if (id === 'bookBtn') return openTheory();
     if (id === 'reportBtn' || id === 'dReport' || id === 'toReport') { if ($('#drawer').open) $('#drawer').close(); return openReport(); }
-    if (id === 'pairTog') { K.pair = !K.pair; applyPair(); announce(K.pair ? '별 지도에 두 별만 남겼어요.' : '별 지도에 모든 별을 다시 보여 줘요.'); return; }
+    if (id === 'pairTog') { K.pair = !K.pair; applyPair(); announce(K.pair ? '별 두 별만 보기 남겼어요.' : '별 지도에 모든 별을 다시 보여 줘요.'); return; }
     if (id === 'saveBtn') return capture();
     if (t.closest('#viewMode')) { setViewMode(S.screen, t.dataset.v); if (S.screen === 'bench') { applyBenchView(); syncBench(); announce(viewMode('bench') === '3d' ? '3D 보기로 바꿨어요.' : '평면 그림으로 바꿨어요.'); } else if (S.screen === 'stars') { applyStarsView(); syncStars(); announce(viewMode('stars') === '3d' ? '3D 별 지도로 바꿨어요.' : '평면 그림으로 바꿨어요.'); } return; }
     // 실험
-    if (t.dataset.dist && cur.scene) { cur.scene.setD(+t.dataset.dist, true); return; }
+    if (t.dataset.dist && cur.scene) { cur.scene.stopTween();cur.scene.setD(+t.dataset.dist, true); return; }
     if (id === 'beamTog') { B.beam = !B.beam; cur.scene.set({ beam: B.beam }); syncBench(); store.set('bench', B); return; }
     if (t.closest('#lampSeg')) { B.lamp = t.dataset.v; cur.scene.set({ lamp: B.lamp }); syncBench(); store.set('bench', B); return; }
     if (t.closest('#roomSeg')) { B.room = t.dataset.v === '1'; cur.scene.set({ room: B.room }); syncBench(); store.set('bench', B); return; }
-    if (id === 'recBtn') return recordBench();
-    if (t.dataset.del) { benchRecs = benchRecs.filter(r => r.id !== t.dataset.del); store.set('benchRecs', benchRecs); renderBenchRecs(); announce('기록을 지웠어요.'); return; }
-    if (id === 'clearRec') { if (!benchRecs.length) return; const keep = benchRecs; benchRecs = []; store.set('benchRecs', benchRecs); renderBenchRecs(); toast(`기록 ${keep.length}개를 지웠어요.`); return; }
+    if(t.dataset.delta){cur.scene.setD(B.d+Number(t.dataset.delta)*10); return;}
+    if(t.dataset.recall){const row=benchRecs.find(r=>r.id===t.dataset.recall);if(row){cur.scene.set({lamp:row.lamp,d:row.d,room:!!row.room,beam:row.beam??B.beam});syncBench();store.set('bench',B);announce('기록한 조건을 다시 불러왔어요.');if(innerWidth<=860)$('#stage').scrollIntoView({block:'start'});}return;}
+    if(id==='recBtn'){if(cur.scene.tween){cur.scene.stopTween();cur.scene.setD(cur.scene.destination);}return recordBench();}
+    if (t.dataset.del) { if(!confirm('선택한 거리의 측정 기록 한 건을 지울까요?'))return;benchRecs = benchRecs.filter(r => r.id !== t.dataset.del); store.set('benchRecs', benchRecs); renderBenchRecs(); announce('기록을 지웠어요.'); return; }
+    if (id === 'clearRec') { if (!benchRecs.length || !confirm('빛의 세기 실험 기록 '+benchRecs.length+'개를 모두 지울까요? 답안과 카메라 기록은 남아요.')) return; const keep = benchRecs; benchRecs = []; store.set('benchRecs', benchRecs); renderBenchRecs(); toast(`기록 ${keep.length}개를 지웠어요.`); return; }
     if (id === 'resetBench') { Object.assign(B, { d: 200, lamp: 'A', room: false, beam: true }); cur.scene.set(B); syncBench(); store.set('bench', B); announce('처음 조건(광원 A, 교실 조명 끔, 20 cm)으로 돌렸어요.'); return; }
     if (id === 'curveTog') { S.curve.bench = !S.curve.bench; saveUI(); t.setAttribute('aria-pressed', String(S.curve.bench)); renderBenchGraph(); return; }
     // 카메라
     if (id === 'camBtn' || id === 'camStart2') { if (cam.on) cam.stop(); else cam.start($('#camVideo')); return; }
     if (id === 'camFlip') { cam.facing = cam.facing === 'user' ? 'environment' : 'user'; if (cam.on) cam.start($('#camVideo')); else camState(); toast(cam.facing === 'user' ? '앞 카메라로 바꿨어요.' : '뒤 카메라로 바꿨어요.'); return; }
     if (id === 'camLock') { if (cam.locked) cam.unlock().then(() => toast('노출 고정을 풀었어요.')); else cam.lock().then(ok => toast(ok ? '지금 밝기에서 노출을 고정했어요. 이제 거리를 바꾸며 재 보세요.' : '노출을 고정하지 못했어요. 이 기기는 자동 노출로만 잴 수 있어요.', { error: !ok })); return; }
-    if (t.closest('#camSrc')) { if (t.disabled) return; const was = cam.on; cam.stop(); cam.src = t.dataset.v; camState(); renderCamRecs(); if (was) cam.start($('#camVideo')); return; }
+    if (t.closest('#camSrc')) { if (t.disabled || t.dataset.v===cam.src) return; const was = cam.on; cam.stop(); cam.src = t.dataset.v; camState(); renderCamRecs(); if (was) cam.start($('#camVideo')); return; }
     if (t.dataset.cdist) { camDistSet(+t.dataset.cdist); return; }
     if (id === 'dMinus' || id === 'dPlus') { camDistSet(S.camDist + (id === 'dPlus' ? 10 : -10)); return; }
     if (id === 'camRec') return recordCam();
-    if (t.dataset.cdel) { camRecs = camRecs.filter(r => r.id !== t.dataset.cdel); store.set('camRecs', camRecs); renderCamRecs(); announce('기록을 지웠어요.'); return; }
-    if (id === 'camClear') { if (!camRecs.length) return; const n = camRecs.length; camRecs = []; store.set('camRecs', camRecs); renderCamRecs(); toast(`기록 ${n}개를 지웠어요.`); return; }
+    if (t.dataset.cdel) { if(!confirm('선택한 측정 기록 한 건을 지울까요?'))return;camRecs = camRecs.filter(r => r.id !== t.dataset.cdel); store.set('camRecs', camRecs); renderCamRecs(); announce('기록을 지웠어요.'); return; }
+    if (id === 'camClear') { if (!camRecs.length || !confirm('카메라와 기기 조도 센서 기록을 모두 지울까요?')) return; const n = camRecs.length; camRecs = []; store.set('camRecs', camRecs); renderCamRecs(); toast(`기록 ${n}개를 지웠어요.`); return; }
     if (id === 'camCurve') { S.curve.cam = !S.curve.cam; saveUI(); t.setAttribute('aria-pressed', String(S.curve.cam)); renderCamGraph(); return; }
     // 별
     if (t.closest('#modeSeg')) { if (S.starMode === t.dataset.v) return; S.starMode = t.dataset.v; saveUI(); go('stars'); return; }
@@ -9239,11 +9509,12 @@ function bind() {
     if (id === 'mcqPrev') return mcqGo(mcq.cur - 1);
     if (id === 'mcqEnd') { mcq.done = true; store.set('mcq', mcq); buildQuiz(); return; }
     if (t.dataset.jump != null) return mcqGo(+t.dataset.jump);
-    if (id === 'mcqRetry') { mcq = newMcq(true); store.set('mcq', mcq); buildQuiz(); toast('보기 순서를 섞었어요. 다시 도전!'); return; }
-    if (id === 'mcqWrong') { const wrong = mcq.order.filter(qid => mcq.ans[qid] !== MCQ.find(q => q.id === qid).a); const n = newMcq(true); n.order = wrong; mcq = n; store.set('mcq', mcq); buildQuiz(); return; }
+    if (id === 'mcqRetry') { if(!confirm('기존 객관식 풀이를 지우고 다시 시작할까요? 다른 실험 기록과 탐구 답안은 그대로예요.'))return;mcq = newMcq(true); store.set('mcq', mcq); buildQuiz(); toast('보기 순서를 섞었어요. 다시 도전!'); return; }
+    if (id === 'mcqWrong') { if(!confirm('이전 객관식 결과를 지우고 틀린 문제만 다시 풀까요?'))return;const wrong = mcq.order.filter(qid => mcq.ans[qid] !== MCQ.find(q => q.id === qid).a); const n = newMcq(true); n.order = wrong; mcq = n; store.set('mcq', mcq); buildQuiz(); return; }
     // 탐구 질문
     if (t.dataset.hint) { const h = $(`#hint-${t.dataset.hint}`); h.hidden = !h.hidden; if (!h.hidden) { hints[t.dataset.hint] = true; store.set('hints', hints); } syncCard(t.dataset.hint); return; }
     if (t.dataset.model) return askModel(t.dataset.model);
+    if(t.dataset.mcheck){minis[t.dataset.mcheck]?.scene.check();return;}
     if (t.dataset.mdist || t.dataset.mreset != null) return miniAct(t);
     const fig = t.closest('figure.mini');
     if (fig && t.closest('.seg')) {
@@ -9259,21 +9530,24 @@ function bind() {
     const t = e.target;
     if (t.dataset.ans) { if (locks[t.dataset.ans]) return; answers[t.dataset.ans] = t.value; store.set('answers', answers); syncCard(t.dataset.ans); return; }
     if (t.dataset.rev) { revisions[t.dataset.rev] = t.value; store.set('revisions', revisions); syncCard(t.dataset.rev); return; }
+    if(t.id==='benchRange'){cur.scene.setD(+t.value*10);return;}
     if (t.id === 'distRng') { const d = rngToDist(+t.value); cur.scene.setDist(K.sel, d); return; }
-    if (t.id === 'dInput') { const v = parseFloat(t.value); if (isFinite(v)) camDistSet(v * 10); return; }
+    if(t.id==='dInput'){t.setAttribute('aria-invalid',String(!t.value||!t.validity.valid));return;}
     if (t.id === 'expoRng') { clearTimeout(bind.et); bind.et = setTimeout(() => cam.setExpo(+t.value / 1000), 120); return; }
   });
   document.addEventListener('change', e => {
+    if(e.target.id==='starPicker'){const v=e.target.value;if(K.pair&&!pairIds().includes(v)){K.pair=false;applyPair();}cur.scene.select(v);return;}
     if (e.target.id === 'cmpA' || e.target.id === 'cmpB') { K.cmp = [$('#cmpA').value, $('#cmpB').value]; if (K.pair) applyPair(); else { syncStars(); saveStars(); } }
-    if (e.target.id === 'dInput') e.target.value = S.camDist / 10;
+    if(e.target.id==='dInput'){const i=e.target;if(!i.value||!i.validity.valid){toast('5~300 cm 사이의 정수를 입력하세요. 기존 거리를 유지했어요.',{error:true});}else camDistSet(Number(i.value)*10);i.value=S.camDist/10;i.removeAttribute('aria-invalid');}
   });
   document.addEventListener('toggle', e => { const d = e.target; if (d.matches && d.matches('details.qcard') && d.open) openMini(d.dataset.q); }, true);
   document.addEventListener('keydown', e => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.isComposing || e.keyCode===229 || e.metaKey || e.ctrlKey || e.altKey) return;
     const t = e.target;
     if (t.closest && t.closest('textarea,select,[contenteditable="true"],input:not([type=range]):not([type=checkbox]):not([type=radio])')) return;
-    if ($('#modal').open && !['Escape'].includes(e.key)) { if (!['f', 'd', 'F', 'D'].includes(e.key)) return; }
+    if (($('#modal').open || $('#drawer').open) && !['Escape'].includes(e.key)) { if (!['f', 'd', 'F', 'D'].includes(e.key)) return; }
     const k = e.key.toLowerCase();
+    if(k==='escape' && document.body.classList.contains('focusLab') && !$('dialog[open]'))return toggleFull();
     if (k === 'f') { e.preventDefault(); toggleFull(); }
     else if (k === 'd') { e.preventDefault(); toggleTheme(); }
     else if (k === 'h') { e.preventDefault(); openHelp(); }
@@ -9290,7 +9564,7 @@ function bind() {
   }));
   $$('dialog').forEach(d => d.addEventListener('click', e => { if (e.target === d) d.close(); }));
   document.addEventListener('fullscreenchange', syncFull);
-  document.addEventListener('visibilitychange', () => { if (document.hidden && cam.on && cam.src === 'cam') { cam.stop(); toast('다른 화면으로 가서 카메라를 껐어요. 돌아오면 다시 켜 주세요.'); } });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && (cam.on || cam.busy)) { cam.stop(); toast('다른 화면으로 가서 카메라를 껐어요. 돌아오면 다시 켜 주세요.'); } });
   let rt = 0;
   addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { fitBenchTools(); if (cur.scene && cur.scene.fitText) cur.scene.fitText(); Object.values(minis).forEach(m => m.scene && m.scene.fitText && m.scene.fitText()); }, 120); });
 }
@@ -9299,8 +9573,8 @@ function bind() {
 function init() {
   $('#yt').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.yt}</svg>`;
   $('#ig').innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS.ig}</svg>`;
-  $('#brandIc').innerHTML = icon('flask');
-  $('#bookBtn').innerHTML = icon('book'); $('#helpBtn').innerHTML = icon('help'); $('#reportBtn').innerHTML = icon('report');
+  $('#brandIc').innerHTML = `<svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><ellipse cx="18" cy="19" rx="17" ry="6" transform="rotate(-34 18 19)" fill="none" stroke="currentColor" stroke-width="1.7"/><path fill="currentColor" d="M17 3Q19 16 30 18Q19 20 17 32Q15 20 4 18Q15 16 17 3"/><circle cx="28" cy="6" r="2.5" fill="var(--warn)"/></svg>`;
+  $('#bookBtn').innerHTML = icon('book')+'<span>원리 카드</span>'; $('#helpBtn').innerHTML = icon('help'); $('#reportBtn').innerHTML = icon('report')+'<span>학습 리포트</span>';
   $$('[data-close]').forEach(b => { if (!b.innerHTML.trim()) b.innerHTML = icon('x'); });
   applyTheme(document.documentElement.dataset.theme || 'dark');
   if (window.UnitNav) UnitNav.mount($('#unitNav'), { current: 'brightness' });   // 8단원 실험 5개 사이 이동(공용 모듈)
@@ -9308,9 +9582,10 @@ function init() {
   bind();
   addEventListener('hashchange', () => applyHash());
   if (!applyHash()) go(S.screen);
+  if(store.failed)toast('이 브라우저에서 저장이 차단됐어요. 새로 고치기 전에 결과를 저장하세요.',{error:true});
 }
-init();
-
+try { init(); }
+catch(err){console.error(err);$('#main').innerHTML='<article class="fallback"><h1>별의 밝기</h1><p>화면을 불러오지 못했어요. 평면 모드에서 거리를 바꾸어 보세요.</p><a href="?no3d#bench">평면으로 다시 열기</a></article>';}
 </script>
 </body>
 </html>
